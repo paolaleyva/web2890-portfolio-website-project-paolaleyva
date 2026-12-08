@@ -1,3 +1,731 @@
-/* Your styles go here */
+/* Paola Leyva portfolio: Bootstrap 5.3 customized with Sass
+   Order: tokens → Bootstrap → theme variables → global → layout
+   → components → pages → media queries */
+@import "variables";
 @import "bootstrap/scss/bootstrap.scss";
 @import "bootstrap-icons/font/bootstrap-icons.css";
+
+// ===================== Theme variables (light / dark) =====================
+:root,
+[data-bs-theme="light"] {
+  --pl-accent: #{$accent};
+  --pl-on-accent: #fff;
+  --pl-tint: #{$tint};
+  --pl-muted: #{$muted};
+  --pl-surface: #fff;
+  --pl-border: #{rgba($ink, 0.12)};
+  --pl-code-bg: #{$ink};
+  --pl-code-color: #e6e9ef;
+}
+
+[data-bs-theme="dark"] {
+  --pl-accent: #{$accent-dark-mode};
+  --pl-on-accent: #{$ink};
+  --pl-tint: #19212d;
+  --pl-muted: #b3bac7;
+  --pl-surface: #1a2230;
+  --pl-border: rgba(255, 255, 255, 0.14);
+  --pl-code-bg: #0b0f15;
+  --pl-code-color: #e6e9ef;
+
+  .btn-primary {
+    --bs-btn-color: var(--pl-on-accent);
+    --bs-btn-bg: var(--pl-accent);
+    --bs-btn-border-color: var(--pl-accent);
+    --bs-btn-hover-color: var(--pl-on-accent);
+    --bs-btn-hover-bg: #{lighten($accent-dark-mode, 10%)};
+    --bs-btn-hover-border-color: #{lighten($accent-dark-mode, 10%)};
+    --bs-btn-active-color: var(--pl-on-accent);
+    --bs-btn-active-bg: #{lighten($accent-dark-mode, 15%)};
+  }
+
+  .btn-outline-primary {
+    --bs-btn-color: var(--pl-accent);
+    --bs-btn-border-color: var(--pl-accent);
+    --bs-btn-hover-color: var(--pl-on-accent);
+    --bs-btn-hover-bg: var(--pl-accent);
+    --bs-btn-hover-border-color: var(--pl-accent);
+    --bs-btn-active-color: var(--pl-on-accent);
+    --bs-btn-active-bg: var(--pl-accent);
+  }
+}
+
+// ===================== Global =====================
+html {
+  scroll-padding-top: 5rem; // keeps anchored headings below the sticky header
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--pl-accent);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 2000;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: $ink;
+  color: #fff;
+  border-radius: $border-radius;
+}
+
+.eyebrow {
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pl-accent);
+}
+
+.lead {
+  color: var(--pl-muted);
+}
+
+code {
+  color: inherit;
+  padding: 0.1em 0.3em;
+  background: var(--pl-tint);
+  border-radius: 0.25rem;
+}
+
+// ===================== Layout =====================
+.section {
+  padding-block: 4.5rem;
+}
+
+.section-tint {
+  background: var(--pl-tint);
+}
+
+.section-head {
+  margin-bottom: 2rem;
+}
+
+.page-hero {
+  padding-block: 4rem 3rem;
+
+  .lead {
+    max-width: 42rem;
+  }
+}
+
+// ===================== Header & navigation =====================
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background: var(--bs-body-bg);
+  border-bottom: 1px solid var(--pl-border);
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--pl-on-accent);
+  background: var(--pl-accent);
+  border-radius: 50%;
+}
+
+.nav-link {
+  font-weight: 600;
+
+  &.active {
+    color: var(--pl-accent) !important;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.45em;
+  }
+
+  .bi {
+    margin-left: 0.25rem;
+  }
+}
+
+.theme-toggle {
+  font-weight: 600;
+  color: var(--bs-body-color);
+  border: 1px solid var(--pl-border);
+}
+
+[data-bs-theme="dark"] .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+// ===================== Buttons & links =====================
+.hero-actions,
+.case-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.link-arrow {
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover,
+  &:focus {
+    text-decoration: underline;
+  }
+}
+
+// ===================== Hero (home) =====================
+.hero {
+  padding-block: 4.5rem;
+}
+
+.hero-title {
+  font-size: 2.25rem;
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+}
+
+.hero-photo {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  margin-inline: auto;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+  border-radius: 12rem 12rem $border-radius-lg $border-radius-lg;
+}
+
+.hero-photo-placeholder {
+  display: grid;
+  place-items: center;
+  font-size: 4rem;
+  font-weight: 800;
+  color: var(--pl-accent);
+  background: var(--pl-tint);
+  border: 2px dashed var(--pl-border);
+}
+
+// ===================== Project cards =====================
+.project-card {
+  overflow: hidden;
+  background: var(--pl-surface);
+  border-color: var(--pl-border);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover,
+  &:focus-within {
+    transform: translateY(-4px);
+    box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.12);
+  }
+
+  .card-title a {
+    color: var(--bs-body-color);
+    text-decoration: none;
+  }
+
+  &:focus-within {
+    outline: 3px solid var(--pl-accent);
+    outline-offset: 3px;
+  }
+
+  // The outline goes on the whole card instead of the stretched link
+  .stretched-link:focus-visible {
+    outline: none;
+  }
+}
+
+.project-thumb {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  font-size: 3rem;
+  color: #fff;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// Placeholder thumbnail colors until real screenshots are added
+.thumb-ogden-nature-center {
+  background: #2f5d3a;
+}
+.thumb-makeup-by-diana {
+  background: #9c5563;
+}
+.thumb-wildcat-study-nooks {
+  background: #4b2e83;
+}
+.thumb-claro {
+  background: #6b5a3e;
+}
+.thumb-the-lorem-ipsum {
+  background: $ink;
+}
+
+.project-meta {
+  margin-bottom: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--pl-muted);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0;
+  margin: 1rem 0 0;
+  list-style: none;
+
+  li {
+    padding: 0.15rem 0.65rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: var(--pl-tint);
+    border: 1px solid var(--pl-border);
+    border-radius: 2rem;
+  }
+}
+
+// ===================== Portfolio filter =====================
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.btn-filter {
+  font-weight: 600;
+  color: var(--bs-body-color);
+  border: 1px solid var(--pl-border);
+  border-radius: 2rem;
+
+  &[aria-pressed="true"] {
+    color: var(--pl-on-accent);
+    background: var(--pl-accent);
+    border-color: var(--pl-accent);
+  }
+}
+
+// ===================== Services / values =====================
+.service {
+  height: 100%;
+  padding: 1.75rem;
+  background: var(--pl-surface);
+  border: 1px solid var(--pl-border);
+  border-radius: $border-radius-lg;
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.service-icon {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  font-size: 2rem;
+  color: var(--pl-accent);
+}
+
+.cta {
+  padding: 3rem 2rem;
+  text-align: center;
+  background: var(--pl-tint);
+  border-radius: $border-radius-lg;
+
+  p {
+    max-width: 36rem;
+    margin-inline: auto;
+    color: var(--pl-muted);
+  }
+}
+
+// ===================== About page =====================
+.skill-list {
+  padding-left: 1.1rem;
+
+  li {
+    margin-bottom: 0.35rem;
+  }
+
+  li::marker {
+    color: var(--pl-accent);
+  }
+}
+
+.timeline {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-left: 3px solid var(--pl-accent);
+
+  li {
+    position: relative;
+    padding: 0 0 1.25rem 1.5rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0.45rem;
+      left: -0.5rem;
+      width: 0.85rem;
+      height: 0.85rem;
+      background: var(--bs-body-bg);
+      border: 3px solid var(--pl-accent);
+      border-radius: 50%;
+    }
+  }
+
+  p {
+    margin-bottom: 0;
+    color: var(--pl-muted);
+  }
+}
+
+// ===================== Contact page =====================
+.contact-form {
+  padding: 2rem;
+  background: var(--pl-surface);
+  border: 1px solid var(--pl-border);
+  border-radius: $border-radius-lg;
+}
+
+.form-label {
+  font-weight: 600;
+}
+
+.form-note {
+  font-size: 0.9rem;
+  color: var(--pl-muted);
+}
+
+.form-status:empty {
+  display: none;
+}
+
+.contact-card {
+  padding: 2rem;
+  background: var(--pl-tint);
+  border-radius: $border-radius-lg;
+}
+
+.contact-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .bi {
+    color: var(--pl-accent);
+  }
+}
+
+// ===================== Case study pages =====================
+.case-hero {
+  padding-block: 3rem 2rem;
+
+  h1 {
+    font-size: 2.25rem;
+  }
+
+  .lead {
+    max-width: 46rem;
+  }
+
+  .case-links {
+    margin-top: 1.5rem;
+  }
+}
+
+.breadcrumb {
+  font-size: 0.9rem;
+}
+
+.glance {
+  margin-block: 2.5rem 3rem;
+}
+
+.glance-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  margin: 0;
+  overflow: hidden;
+  background: var(--pl-border);
+  border: 1px solid var(--pl-border);
+  border-radius: $border-radius-lg;
+}
+
+.glance-item {
+  padding: 1.1rem 1.25rem;
+  background: var(--pl-surface);
+
+  dt {
+    margin-bottom: 0.25rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pl-muted);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+  }
+}
+
+.case-section {
+  margin-bottom: 3rem;
+
+  h2 {
+    margin-bottom: 1rem;
+    font-size: 1.75rem;
+  }
+
+  h3 {
+    margin-top: 1.75rem;
+    font-size: 1.2rem;
+  }
+}
+
+.callout {
+  padding: 1rem 1.25rem;
+  font-weight: 500;
+  background: var(--pl-tint);
+  border-left: 4px solid var(--pl-accent);
+  border-radius: 0 $border-radius $border-radius 0;
+}
+
+.case-figure {
+  margin-block: 1.5rem;
+
+  img {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--pl-border);
+    border-radius: $border-radius;
+  }
+
+  figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--pl-muted);
+  }
+}
+
+.before-after .case-figure + .case-figure {
+  margin-top: 1rem;
+}
+
+.code-figure {
+  margin-block: 1.5rem;
+
+  figcaption {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--pl-muted);
+  }
+
+  pre {
+    padding: 1.25rem;
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--pl-code-color);
+    background: var(--pl-code-bg);
+    border-radius: $border-radius;
+  }
+
+  code {
+    padding: 0;
+    background: none;
+  }
+}
+
+// Visible placeholder for images that still need to be added
+.todo-figure {
+  display: grid;
+  place-items: center;
+  min-height: 12rem;
+  padding: 1.5rem;
+  margin-block: 1.5rem;
+  text-align: center;
+  color: var(--pl-muted);
+  background: var(--pl-tint);
+  border: 2px dashed var(--pl-border);
+  border-radius: $border-radius-lg;
+
+  p {
+    margin: 0;
+  }
+}
+
+.credits {
+  padding-left: 1.1rem;
+
+  li {
+    margin-bottom: 0.4rem;
+  }
+}
+
+.case-pager {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding-block: 2.5rem 1rem;
+  margin-top: 1rem;
+  border-top: 1px solid var(--pl-border);
+}
+
+.pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.25rem;
+  text-decoration: none;
+  border: 1px solid var(--pl-border);
+  border-radius: $border-radius-lg;
+
+  &:hover,
+  &:focus {
+    background: var(--pl-tint);
+  }
+}
+
+.pager-label {
+  font-size: 0.85rem;
+  color: var(--pl-muted);
+}
+
+.pager-title {
+  font-weight: 700;
+}
+
+// ===================== Footer =====================
+.site-footer {
+  padding-block: 2rem;
+  margin-top: 3rem;
+  font-size: 0.95rem;
+  border-top: 1px solid var(--pl-border);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+// ===================== Reduced motion =====================
+@media (prefers-reduced-motion: reduce) {
+  .project-card {
+    transition: none;
+
+    &:hover,
+    &:focus-within {
+      transform: none;
+    }
+  }
+}
+
+// ===================== Media queries =====================
+// Tablet (≥ 768px)
+@include media-breakpoint-up(md) {
+  .hero-title,
+  .case-hero h1 {
+    font-size: 3rem;
+  }
+
+  .glance-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  // An odd last item fills its row, so no empty cell shows
+  .glance-item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .case-pager {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pager-next {
+    text-align: right;
+  }
+
+  .footer-links {
+    justify-content: flex-end;
+  }
+}
+
+// Desktop (≥ 992px)
+@include media-breakpoint-up(lg) {
+  .section {
+    padding-block: 6rem;
+  }
+
+  .hero {
+    padding-block: 6rem;
+  }
+
+  .hero-title {
+    font-size: 3.5rem;
+  }
+
+  .page-hero {
+    padding-block: 5rem 3.5rem;
+  }
+
+  .glance-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .glance-item:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+}
+
+// Phone (< 576px)
+@include media-breakpoint-down(sm) {
+  .contact-form,
+  .contact-card {
+    padding: 1.25rem;
+  }
+
+  .cta {
+    padding: 2rem 1.25rem;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+}

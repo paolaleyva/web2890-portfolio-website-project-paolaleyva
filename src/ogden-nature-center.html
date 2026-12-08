@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ogden Nature Center Website Redesign | Case Study | Paola Leyva</title>
+    <meta
+      name="description"
+      content="Ogden Nature Center Website Redesign case study by Paola Leyva: A five-page, accessible redesign for Utah’s first nature center. Result: 0 accessibility violations across every page."
+    />
+    <script>
+      // Apply the saved or system color theme before the page paints (prevents a flash).
+      document.documentElement.setAttribute(
+        "data-bs-theme",
+        localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+      )
+    </script>
+    <link rel="stylesheet" href="./stylesheets/main.scss" />
+  </head>
+  <body>
+    <a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <nav class="navbar navbar-expand-lg" aria-label="Main">
+        <div class="container">
+          <a class="navbar-brand" href="index.html"
+            ><span class="brand-mark" aria-hidden="true">PL</span> Paola Leyva</a
+          >
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#main-nav"
+            aria-controls="main-nav"
+            aria-expanded="false"
+            aria-label="Menu"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="main-nav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+              <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link active" aria-current="page" href="portfolio.html">Work</a></li>
+              <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+              <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+              <li class="nav-item">
+                <a class="nav-link" href="/paola-leyva-resume.pdf"
+                  >Résumé <span class="visually-hidden">(PDF)</span
+                  ><i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i
+                ></a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://github.com/paolaleyva" aria-label="GitHub"
+                  ><i class="bi bi-github" aria-hidden="true"></i><span class="d-lg-none"> GitHub</span></a
+                >
+              </li>
+              <li class="nav-item">
+                <button class="theme-toggle btn btn-sm" type="button" aria-pressed="false">
+                  <i class="bi bi-moon-stars" aria-hidden="true"></i> <span class="theme-toggle-label">Dark mode</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <article class="case-study">
+        <header class="case-hero">
+          <div class="container">
+            <nav aria-label="Breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="portfolio.html">Work</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Ogden Nature Center</li>
+              </ol>
+            </nav>
+            <p class="eyebrow">WEB 2890 · Fall 2026</p>
+            <h1>Ogden Nature Center Website Redesign</h1>
+            <p class="lead">
+              A five-page, accessible redesign for Utah’s first nature center. Result: 0 accessibility violations across
+              every page.
+            </p>
+            <ul class="tag-list" aria-label="Skills">
+              <li>Bootstrap 5</li>
+              <li>Sass</li>
+              <li>Figma</li>
+              <li>WCAG 2.1 AA</li>
+              <li>Netlify</li>
+            </ul>
+          </div>
+        </header>
+
+        <div class="container">
+          <!-- TODO: I need to swap this placeholder for the real image (with width, height, and alt text). -->
+          <figure class="todo-figure">
+            <p>
+              <i class="bi bi-image" aria-hidden="true"></i> To add: the redesigned home page on a laptop and a phone
+            </p>
+          </figure>
+
+          <section class="glance" aria-labelledby="glance-heading">
+            <h2 id="glance-heading" class="visually-hidden">Project at a glance</h2>
+            <dl class="glance-grid">
+              <div class="glance-item">
+                <dt>Role</dt>
+                <dd>Solo designer and front-end developer</dd>
+              </div>
+              <div class="glance-item">
+                <dt>Timeline</dt>
+                <dd>Fall 2026, about 24.5 planned hours over 14 steps</dd>
+              </div>
+              <div class="glance-item">
+                <dt>Tools</dt>
+                <dd>Figma, Bootstrap 5, Sass, HTML, JavaScript, Git, Netlify</dd>
+              </div>
+              <div class="glance-item">
+                <dt>Feedback</dt>
+                <dd>My instructor, an industry professional, WSU faculty or staff, and a peer</dd>
+              </div>
+              <div class="glance-item">
+                <dt>Result</dt>
+                <dd>0 axe violations (WCAG 2.1 AA) on all 5 pages</dd>
+              </div>
+            </dl>
+          </section>
+
+          <div class="row justify-content-center">
+            <div class="col-lg-9 col-xl-8 case-body">
+              <section class="case-section" aria-labelledby="overview">
+                <h2 id="overview">Overview &amp; Context</h2>
+                <p>
+                  The Ogden Nature Center is a 152-acre nature preserve and education center in Ogden, opened in 1975 as
+                  Utah’s first nature center. I redesigned its website as my WEB 2890 client project to show how a small
+                  nonprofit can give families, schools, and volunteers a clear, welcoming site that works on any device.
+                </p>
+              </section>
+
+              <section class="case-section" aria-labelledby="problem">
+                <h2 id="problem">The Problem</h2>
+                <p>
+                  A first-time visitor to a nature center has practical questions: when it is open, what admission
+                  costs, where to park, whether trails are accessible, and whether dogs are allowed. Families and
+                  teachers also need to find field trips, camps, and events, and supporters need a clear path to
+                  membership and volunteering.
+                </p>
+                <p class="callout">
+                  The challenge was to organize all of that around what each visitor came to do, and to make it fast to
+                  scan on a phone.
+                </p>
+              </section>
+
+              <section class="case-section" aria-labelledby="process">
+                <h2 id="process">Process &amp; Research</h2>
+                <h3>Choosing the client</h3>
+                <p>
+                  I started with a sample design brief, then switched to a real Ogden nonprofit so the content and the
+                  stakes would be real. I kept the Sass setup and components I had built, so the switch cost little
+                  time.
+                </p>
+                <h3>Content research</h3>
+                <p>
+                  I took every fact from the Center’s own site: hours, admission prices, directions and parking,
+                  preserve rules, and current membership levels. Deeper pages, such as animal profiles and the event
+                  calendar, link out to the real site instead of inventing details.
+                </p>
+                <h3>Information architecture</h3>
+                <p>
+                  I grouped content by visitor task into five pages: Home, Visit, Programs &amp; Events, Get Involved,
+                  and About &amp; Contact.
+                </p>
+                <!-- TODO: I need to swap this placeholder for the real image (with width, height, and alt text). -->
+                <figure class="todo-figure">
+                  <p><i class="bi bi-image" aria-hidden="true"></i> To add: sitemap</p>
+                </figure>
+                <h3>Visual design in Figma</h3>
+                <p>
+                  I built a style tile, then five desktop mockups from reusable components. The palette is forest green,
+                  bark, and sage with a sunset-orange accent. Fraunces and Work Sans are self-hosted so they don’t load
+                  from Google.
+                </p>
+                <!-- TODO: I need to swap this placeholder for the real image (with width, height, and alt text). -->
+                <figure class="todo-figure">
+                  <p><i class="bi bi-image" aria-hidden="true"></i> To add: style tile and desktop mockups</p>
+                </figure>
+                <h3>Customizing Bootstrap</h3>
+                <p>
+                  Instead of keeping Bootstrap’s default look, I overrode its Sass variables for color, type, and
+                  radius, then added custom components: leaf-shaped buttons, a leaf logo drawn in CSS, arched photo
+                  frames, and rolling hills that drift slowly in the background.
+                </p>
+                <figure class="code-figure">
+                  <figcaption>Brand tokens override Bootstrap’s Sass variables before Bootstrap is imported</figcaption>
+                  <pre><code class="language-scss">$forest:  #2f5d3a;   // primary: white text on it
+$bark:    #2b241d;   // dark / footer
+$sunset:  #e8833a;   // secondary: dark text on it
+$sage:    #eaf0e4;   // light surfaces
+
+$primary: $forest;
+$secondary: $sunset;
+
+$font-family-sans-serif: "Work Sans Variable", system-ui, sans-serif;
+$headings-font-family: "Fraunces Variable", Georgia, serif;
+
+$btn-border-radius: .4rem .4rem 1.1rem .4rem;   // leaf-shaped buttons
+$input-border-color: #6d7a6a;                   // 3:1 against white (WCAG 1.4.11)</code></pre>
+                </figure>
+                <h3>Interaction and accessibility</h3>
+                <p>
+                  I built a mobile menu, an FAQ accordion, and forms with clear, accessible error messages. The drifting
+                  hills and card image zoom stop for anyone who turns on “reduce motion.”
+                </p>
+                <h3>Testing before every delivery</h3>
+                <p>
+                  Every page went through the HTML validator, an axe-core accessibility audit (WCAG 2.1 AA plus best
+                  practices), and a check for sideways scrolling at a 390px phone width.
+                </p>
+              </section>
+
+              <section class="case-section" aria-labelledby="challenges">
+                <h2 id="challenges">Challenges &amp; Iteration</h2>
+                <p>
+                  The arched photo frames didn’t render with the curve I designed in Figma. I traced it to Sass: writing
+                  a variable followed by a slash inside <code>border-radius</code> (as in <code>$var / value</code>) is
+                  read by Sass as division, not as CSS’s slash syntax for elliptical corners. Sass was quietly computing
+                  a number and outputting the wrong value.
+                </p>
+                <p>
+                  I fixed it by writing those radii as literal values, and I added a note to the project README so I
+                  wouldn’t repeat the mistake. The lesson was to check compiled CSS, not only my source, whenever a
+                  shape looks wrong.
+                </p>
+                <!-- TODO: I need to swap this placeholder for the real image (with width, height, and alt text). -->
+                <figure class="todo-figure">
+                  <p>
+                    <i class="bi bi-image" aria-hidden="true"></i> To add: before and after screenshot of the arched
+                    photo frame
+                  </p>
+                </figure>
+              </section>
+
+              <section class="case-section" aria-labelledby="solution">
+                <h2 id="solution">The Solution</h2>
+                <p>
+                  The final site is a five-page, responsive Bootstrap and Sass site with a distinct nature-inspired
+                  identity. A visitor can find hours, prices, parking, and rules within one tap of the home page. It
+                  passes the HTML validator and reports 0 axe violations on all five pages, with no sideways scrolling
+                  on phones.
+                </p>
+                <!-- TODO: I need to swap this placeholder for the real image (with width, height, and alt text). -->
+                <figure class="todo-figure">
+                  <p>
+                    <i class="bi bi-image" aria-hidden="true"></i> To add: high-fidelity screenshots of the Home, Visit,
+                    and Programs &amp; Events pages
+                  </p>
+                </figure>
+              </section>
+
+              <section class="case-section" aria-labelledby="lessons">
+                <h2 id="lessons">Lessons Learned</h2>
+                <p>
+                  Working from a real organization’s information made me careful about facts. Membership prices had
+                  changed since I first looked, so I learned to verify against the source right before shipping. Setting
+                  up design tokens in Sass first also made every later page faster to build.
+                </p>
+                <p>
+                  With more time, I would replace the placeholder photos with permitted photos of the preserve, test the
+                  site with real families and teachers, and add a Spanish version of the visitor information.
+                </p>
+              </section>
+
+              <section class="case-section" aria-labelledby="credits">
+                <h2 id="credits">Credits &amp; Resources</h2>
+                <ul class="credits">
+                  <li>
+                    Content (hours, admission, membership, preserve rules) from the
+                    <a href="https://www.ogdennaturecenter.org/">Ogden Nature Center website</a>.
+                  </li>
+                  <li>
+                    Framework: <a href="https://getbootstrap.com/">Bootstrap 5</a> and
+                    <a href="https://icons.getbootstrap.com/">Bootstrap Icons</a>.
+                  </li>
+                  <li>
+                    Fonts: Fraunces and Work Sans, self-hosted with <a href="https://fontsource.org/">Fontsource</a>.
+                  </li>
+                  <li>Feedback from my instructor, an industry professional, WSU faculty or staff, and a peer.</li>
+                  <li>
+                    <!-- TODO: I need to credit the photo sources once I replace the placeholder photos. -->Photos: TODO, I need to list each photo’s source.
+                  </li>
+                </ul>
+              </section>
+            </div>
+          </div>
+
+          <nav class="case-pager" aria-label="More projects">
+            <a class="pager-link" href="the-lorem-ipsum.html"
+              ><span class="pager-label"><i class="bi bi-arrow-left" aria-hidden="true"></i> Previous project</span
+              ><span class="pager-title">The Lorem Ipsum</span></a
+            >
+            <a class="pager-link pager-next" href="makeup-by-diana.html"
+              ><span class="pager-label">Next project <i class="bi bi-arrow-right" aria-hidden="true"></i></span
+              ><span class="pager-title">Makeup by Diana Leyva</span></a
+            >
+          </nav>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="row gy-3 align-items-center">
+          <div class="col-md-6">
+            <p class="mb-0">&copy; 2026 Paola Leyva. Designed and coded by me with Bootstrap 5 and Sass.</p>
+          </div>
+          <div class="col-md-6">
+            <ul class="footer-links list-unstyled mb-0">
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="/paola-leyva-resume.pdf">Résumé (PDF)</a></li>
+              <li><a href="https://github.com/paolaleyva">GitHub</a></li>
+              <!-- TODO: I need to add my LinkedIn URL. -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./javascripts/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+// =====================================================================
+// Design tokens: Bootstrap overrides
+// TODO: These are placeholder values. I need to replace them with the
+// colors and fonts from my mockup's style guide. Every component in
+// main.scss reads from here, so changing a token restyles the whole site.
+// =====================================================================
+
+// ----- Brand colors -----
+$ink: #1d2433; // text and dark surfaces
+$paper: #faf7f2; // page background (light mode)
+$accent: #0f6b6b; // primary: white text on it is 6.2:1
+$accent-dark-mode: #6fd3c8; // primary in dark mode: dark text on it
+$highlight: #e07a5f; // decorative only (not for text)
+$tint: #eef3f1; // tinted section background
+$muted: #5a6170; // secondary text: 6:1 on $paper
+
+// ----- Bootstrap theme -----
+$primary: $accent;
+$dark: $ink;
+$body-bg: $paper;
+$body-color: $ink;
+$secondary-color: $muted;
+$link-color: $accent;
+$link-hover-color: darken($accent, 8%);
+
+$body-bg-dark: #121821;
+$body-color-dark: #e6e9ef;
+$primary-text-emphasis-dark: $accent-dark-mode;
+$link-color-dark: $accent-dark-mode;
+$link-hover-color-dark: lighten($accent-dark-mode, 10%);
+
+// ----- Typography -----
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$headings-font-family: $font-family-sans-serif;
+$headings-font-weight: 700;
+$font-size-base: 1.0625rem;
+$line-height-base: 1.65;
+$lead-font-weight: 400;
+
+// ----- Shape and components -----
+$border-radius: 0.5rem;
+$border-radius-lg: 1rem;
+$btn-padding-y: 0.6rem;
+$btn-padding-x: 1.25rem;
+$btn-font-weight: 600;
+$input-border-color: #7a8190; // 3:1 against white (WCAG 1.4.11)
+$focus-ring-color: rgba($accent, 0.5);
+$card-border-color: rgba($ink, 0.12);

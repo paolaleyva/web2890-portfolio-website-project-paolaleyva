@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About | Paola Leyva</title>
+    <meta
+      name="description"
+      content="About Paola Leyva, a Web and User Experience student who designs and builds accessible, bilingual websites."
+    />
+    <script>
+      // Apply the saved or system color theme before the page paints (prevents a flash).
+      document.documentElement.setAttribute(
+        "data-bs-theme",
+        localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+      )
+    </script>
+    <link rel="stylesheet" href="./stylesheets/main.scss" />
+  </head>
+  <body>
+    <a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <nav class="navbar navbar-expand-lg" aria-label="Main">
+        <div class="container">
+          <a class="navbar-brand" href="index.html"
+            ><span class="brand-mark" aria-hidden="true">PL</span> Paola Leyva</a
+          >
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#main-nav"
+            aria-controls="main-nav"
+            aria-expanded="false"
+            aria-label="Menu"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="main-nav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+              <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="portfolio.html">Work</a></li>
+              <li class="nav-item"><a class="nav-link active" aria-current="page" href="about.html">About</a></li>
+              <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+              <li class="nav-item">
+                <a class="nav-link" href="/paola-leyva-resume.pdf"
+                  >Résumé <span class="visually-hidden">(PDF)</span
+                  ><i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i
+                ></a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://github.com/paolaleyva" aria-label="GitHub"
+                  ><i class="bi bi-github" aria-hidden="true"></i><span class="d-lg-none"> GitHub</span></a
+                >
+              </li>
+              <li class="nav-item">
+                <button class="theme-toggle btn btn-sm" type="button" aria-pressed="false">
+                  <i class="bi bi-moon-stars" aria-hidden="true"></i> <span class="theme-toggle-label">Dark mode</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <div class="row align-items-center gy-5">
+            <div class="col-lg-7">
+              <p class="eyebrow">About me</p>
+              <h1>Hi, I’m Paola.</h1>
+              <!-- TODO: This bio is a draft pulled from my project write-ups. I need to rewrite it in my own voice. -->
+              <p class="lead">
+                I’m a Web and User Experience student at Weber State University who designs and builds websites that
+                work for everyone, in more than one language.
+              </p>
+              <p>
+                I came to Weber State from Salt Lake Community College, where I took my first web design and usability
+                course. Since then I’ve done user research for students like me, built a bilingual React booking site
+                for my sister’s makeup business, and redesigned the website for the Ogden Nature Center.
+              </p>
+              <p>
+                Accessibility isn’t a final checklist for me. I test every project with axe-core and a keyboard as I
+                build it, and I go back to old projects to fix what I missed. I’m bilingual in English and Spanish, and
+                I want Spanish-speaking visitors to get the full experience, not an afterthought.
+              </p>
+              <p>My goal is to build inclusive websites for nonprofits and small businesses.</p>
+              <a class="btn btn-primary btn-lg mt-2" href="/paola-leyva-resume.pdf"
+                >Download my résumé <span class="visually-hidden">(PDF)</span></a
+              >
+            </div>
+            <div class="col-lg-5">
+              <!-- TODO: I need to swap this placeholder for my photo: <img class="hero-photo" src="images/paola-leyva-about.jpg" alt="..." width="600" height="720"> -->
+              <div class="hero-photo hero-photo-placeholder" role="img" aria-label="Photo of Paola Leyva (coming soon)">
+                <span aria-hidden="true">PL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-tint" aria-labelledby="values-heading">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">How I work</p>
+            <h2 id="values-heading">What I bring to a project</h2>
+          </div>
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="service">
+                <h3 class="h4">Research before pixels</h3>
+                <p>
+                  On Wildcat Study Nooks, interviews showed that bus and train times shape a commuter’s whole day, so
+                  “Near My Stop” became its own section of the app.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="service">
+                <h3 class="h4">Accessible from the start</h3>
+                <p>
+                  My client site for the Ogden Nature Center reports 0 accessibility violations on every page, and I
+                  fixed 18 issues in two older apps after they were graded.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="service">
+                <h3 class="h4">Built around real people</h3>
+                <p>
+                  For Makeup by Diana, I mapped my client’s actual workflow first, which split one booking form into two
+                  paths that match how she works.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="skills-heading">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Toolkit</p>
+            <h2 id="skills-heading">Skills &amp; tools</h2>
+          </div>
+          <div class="row g-4">
+            <div class="col-md-4">
+              <h3 class="h5">Design &amp; UX</h3>
+              <ul class="skill-list">
+                <li>User interviews and affinity diagrams</li>
+                <li>Personas and How Might We statements</li>
+                <li>Information architecture and sitemaps</li>
+                <li>User flows and wireframes</li>
+                <li>Style guides and prototypes in Figma</li>
+                <li>Usability testing</li>
+              </ul>
+            </div>
+            <div class="col-md-4">
+              <h3 class="h5">Development</h3>
+              <ul class="skill-list">
+                <li>Semantic HTML and modern CSS</li>
+                <li>Sass, Bootstrap 5, and Tailwind CSS</li>
+                <li>JavaScript (ES6+, object-oriented)</li>
+                <li>React, React Router, and Context API</li>
+                <li>Firebase, REST APIs, and OAuth 2.0</li>
+                <li>Vite, Git, GitHub, and Netlify</li>
+              </ul>
+            </div>
+            <div class="col-md-4">
+              <h3 class="h5">Accessibility</h3>
+              <ul class="skill-list">
+                <li>WCAG 2.1 and 2.2 AA</li>
+                <li>Automated audits with axe-core</li>
+                <li>Keyboard and focus testing</li>
+                <li>Color contrast and design tokens</li>
+                <li>Bilingual content and <code>lang</code> markup</li>
+                <li>Reduced-motion support</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-tint" aria-labelledby="education-heading">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Education</p>
+            <h2 id="education-heading">Where I’m learning</h2>
+          </div>
+          <!-- TODO: I need to add my degree name and expected graduation date. -->
+          <ul class="timeline">
+            <li>
+              <h3 class="h5">Weber State University</h3>
+              <p>Web and User Experience</p>
+            </li>
+            <li>
+              <h3 class="h5">Salt Lake Community College</h3>
+              <p>Web Design and Usability (transferred to Weber State)</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="row gy-3 align-items-center">
+          <div class="col-md-6">
+            <p class="mb-0">&copy; 2026 Paola Leyva. Designed and coded by me with Bootstrap 5 and Sass.</p>
+          </div>
+          <div class="col-md-6">
+            <ul class="footer-links list-unstyled mb-0">
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="/paola-leyva-resume.pdf">Résumé (PDF)</a></li>
+              <li><a href="https://github.com/paolaleyva">GitHub</a></li>
+              <!-- TODO: I need to add my LinkedIn URL. -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./javascripts/main.js"></script>
+  </body>
+</html>

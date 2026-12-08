@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wildcat Study Nooks | Case Study | Paola Leyva</title>
+    <meta
+      name="description"
+      content="Wildcat Study Nooks case study by Paola Leyva: A mobile-first web app concept that helps Weber State commuters find a study spot that fits their schedule, from user interviews to a tested prototype."
+    />
+    <script>
+      // Apply the saved or system color theme before the page paints (prevents a flash).
+      document.documentElement.setAttribute(
+        "data-bs-theme",
+        localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+      )
+    </script>
+    <link rel="stylesheet" href="./stylesheets/main.scss" />
+  </head>
+  <body>
+    <a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <nav class="navbar navbar-expand-lg" aria-label="Main">
+        <div class="container">
+          <a class="navbar-brand" href="index.html"
+            ><span class="brand-mark" aria-hidden="true">PL</span> Paola Leyva</a
+          >
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#main-nav"
+            aria-controls="main-nav"
+            aria-expanded="false"
+            aria-label="Menu"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="main-nav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+              <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link active" aria-current="page" href="portfolio.html">Work</a></li>
+              <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+              <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+              <li class="nav-item">
+                <a class="nav-link" href="/paola-leyva-resume.pdf"
+                  >Résumé <span class="visually-hidden">(PDF)</span
+                  ><i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i
+                ></a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://github.com/paolaleyva" aria-label="GitHub"
+                  ><i class="bi bi-github" aria-hidden="true"></i><span class="d-lg-none"> GitHub</span></a
+                >
+              </li>
+              <li class="nav-item">
+                <button class="theme-toggle btn btn-sm" type="button" aria-pressed="false">
+                  <i class="bi bi-moon-stars" aria-hidden="true"></i> <span class="theme-toggle-label">Dark mode</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <article class="case-study">
+        <header class="case-hero">
+          <div class="container">
+            <nav aria-label="Breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="portfolio.html">Work</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Wildcat Study Nooks</li>
+              </ol>
+            </nav>
+            <p class="eyebrow">WEB 2500 · Fall 2026</p>
+            <h1>Wildcat Study Nooks</h1>
+            <p class="lead">
+              A mobile-first web app concept that helps Weber State commuters find a study spot that fits their
+              schedule, from user interviews to a tested prototype.
+            </p>
+            <ul class="tag-list" aria-label="Skills">
+              <li>UX Research</li>
+              <li>Personas</li>
+              <li>Information Architecture</li>
+              <li>Figma</li>
+              <li>Usability Testing</li>
+            </ul>
+          </div>
+        </header>
+
+        <div class="container">
+          <!-- TODO: I need to swap this placeholder for the real image (with width, height, and alt text). -->
+          <figure class="todo-figure">
+            <p>
+              <i class="bi bi-image" aria-hidden="true"></i> To add: three high-fidelity mobile screens in phone frames
+            </p>
+          </figure>
+
+          <section class="glance" aria-labelledby="glance-heading">
+            <h2 id="glance-heading" class="visually-hidden">Project at a glance</h2>
+            <dl class="glance-grid">
+              <div class="glance-item">
+                <dt>Role</dt>
+                <dd>UX researcher and designer</dd>
+              </div>
+              <div class="glance-item">
+                <dt>Timeline</dt>
+                <dd>Fall 2026, one semester</dd>
+              </div>
+              <div class="glance-item">
+                <dt>Tools</dt>
+                <dd>Figma, FigJam</dd>
+              </div>
+              <div class="glance-item">
+                <dt>Team</dt>
+                <dd>Group 4, WEB 2500</dd>
+              </div>
+              <div class="glance-item">
+                <dt>Result</dt>
+                <dd>A tested prototype, refined after 4 users and 3 scenarios</dd>
+              </div>
+            </dl>
+          </section>
+
+          <div class="row justify-content-center">
+            <div class="col-lg-9 col-xl-8 case-body">
+              <section class="case-section" aria-labelledby="overview">
+                <h2 id="overview">Overview &amp; Context</h2>
+                <p>
+                  Wildcat Study Nooks is a community-driven web app concept for finding study spots on Weber State’s
+                  Ogden campus. Students can filter by what matters to them: outlets, noise level, restroom access, and
+                  walking time to the nearest bus stop. It was our semester-long project in WEB 2500 User Experience
+                  Design.
+                </p>
+                <h3>My contributions</h3>
+                <p>
+                  I wrote our 5W1H framework and user interview script, built the affinity diagram in FigJam, created
+                  the persona, and wrote the How Might We statements. I also built the content inventory and sitemap.
+                </p>
+                <!-- TODO: I need to confirm and add my part in the wireframes, prototype, and usability testing, and what each teammate owned. -->
+              </section>
+
+              <section class="case-section" aria-labelledby="problem">
+                <h2 id="problem">The Problem</h2>
+                <p>
+                  Study spaces are spread across many buildings, and there is no central way to know in advance what
+                  each one offers. Students walk from building to building looking for an open table with an outlet.
+                  Commuters who ride UTA buses or FrontRunner lose the most: their free time is boxed in by departure
+                  times, so a ten-minute search can eat most of a break.
+                </p>
+                <p class="callout">
+                  <strong>Goal:</strong> help a student find a spot that matches their needs in under three minutes.
+                </p>
+              </section>
+
+              <section class="case-section" aria-labelledby="process">
+                <h2 id="process">Process &amp; Research</h2>
+                <h3>Framing the problem (5W1H)</h3>
+                <p>
+                  We defined who the users are (Ogden-campus commuters, especially transit riders), what they need, and
+                  where and when the problem happens.
+                </p>
+                <h3>User interviews</h3>
+                <p>
+                  I wrote an eight-question, open-ended script that asked about real recent experiences instead of
+                  leading people toward our idea.
+                </p>
+                <h3>Affinity diagram</h3>
+                <p>
+                  We clustered interview notes in FigJam. The strongest theme was that transit timing, not just
+                  preference, decides where and how long students study.
+                </p>
+                <!-- TODO: I need to swap this placeholder for the real image (with width, height, and alt text). -->
+                <figure class="todo-figure">
+                  <p><i class="bi bi-image" aria-hidden="true"></i> To add: affinity diagram</p>
+                </figure>
+                <h3>Persona</h3>
+                <p>
+                  I combined two participants into Daniela Ortiz, a commuter whose whole campus day is set by
+                  FrontRunner and bus times. She needs outlets, a table, and manageable noise, and she needs to know how
+                  far a spot is from her stop. Her quote and pain points came straight from the interview notes.
+                </p>
+                <!-- TODO: I need to swap this placeholder for the real image (with width, height, and alt text). -->
+                <figure class="todo-figure">
+                  <p><i class="bi bi-image" aria-hidden="true"></i> To add: persona: Daniela Ortiz</p>
+                </figure>
+                <h3>How Might We statements</h3>
+                <p>I turned Daniela’s pain points into three questions:</p>
+                <ul>
+                  <li>How might we let students see availability before walking there?</li>
+                  <li>How might we help them keep devices charged all day?</li>
+                  <li>How might we help them choose a spot based on time before their bus or train?</li>
+                </ul>
+                <h3>Information architecture</h3>
+                <p>
+                  I built a content inventory and a sitemap with five main sections: Find a Spot, Campus Map, Near My
+                  Stop, Share an Update, and My Spots. I chose labels in students’ words, such as “Find a Spot” instead
+                  of “Search” and “How Busy Is It?” instead of “Occupancy Report.”
+                </p>
+                <!-- TODO: I need to swap this placeholder for the real image (with width, height, and alt text). -->
+                <figure class="todo-figure">
+                  <p><i class="bi bi-image" aria-hidden="true"></i> To add: sitemap</p>
+                </figure>
+                <h3>User flows, wireframes, and prototype</h3>
+                <p>
+                  We mapped three core tasks, sketched six mobile and six desktop wireframes, and built a high-fidelity
+                  prototype with a purple and amber style guide using Poppins and Inter.
+                </p>
+                <!-- TODO: I need to swap this placeholder for the real image (with width, height, and alt text). -->
+                <figure class="todo-figure">
+                  <p>
+                    <i class="bi bi-image" aria-hidden="true"></i> To add: user flow for Task 1, wireframes, and style
+                    guide
+                  </p>
+                </figure>
+                <h3>Usability testing</h3>
+                <p>We tested the prototype with four users across three scenarios.</p>
+                <!-- TODO: I need to add a short summary of our usability test findings (what worked, what confused people). -->
+                <!-- TODO: I need to swap this placeholder for the real image (with width, height, and alt text). -->
+                <figure class="todo-figure">
+                  <p><i class="bi bi-image" aria-hidden="true"></i> To add: usability test findings summary</p>
+                </figure>
+              </section>
+
+              <section class="case-section" aria-labelledby="challenges">
+                <h2 id="challenges">Challenges &amp; Iteration</h2>
+                <p>
+                  Our first instinct was to treat “distance to transit” as one filter among many, tucked inside search.
+                  The research pushed back. In the affinity diagram, transit timing kept showing up as the thing that
+                  shaped every other decision, not as a nice-to-have.
+                </p>
+                <p>
+                  So I moved “Near My Stop” up to its own top-level section of the sitemap, letting a student start from
+                  their bus stop and work outward. It was a small change in the sitemap, but it reorganized the app
+                  around how commuters actually plan their day.
+                </p>
+                <!-- TODO: I need to add the biggest change we made after usability testing, with before and after screens. -->
+                <!-- TODO: I need to swap this placeholder for the real image (with width, height, and alt text). -->
+                <figure class="todo-figure">
+                  <p>
+                    <i class="bi bi-image" aria-hidden="true"></i> To add: before and after: sitemap v1 vs. final
+                    sitemap
+                  </p>
+                </figure>
+              </section>
+
+              <section class="case-section" aria-labelledby="solution">
+                <h2 id="solution">The Solution</h2>
+                <p>
+                  The final prototype lets a student open the app, choose “Near My Stop” or filter by outlets, noise,
+                  and restrooms, and see matching spots with walking times. Students can also share quick updates on how
+                  busy a spot is, which keeps the information current without anyone maintaining it.
+                </p>
+                <!-- TODO: I need to swap this placeholder for the real image (with width, height, and alt text). -->
+                <figure class="todo-figure">
+                  <p><i class="bi bi-image" aria-hidden="true"></i> To add: high-fidelity mockups in device frames</p>
+                </figure>
+              </section>
+
+              <section class="case-section" aria-labelledby="lessons">
+                <h2 id="lessons">Lessons Learned</h2>
+                <p>
+                  The most valuable thing I learned was to let research overrule my assumptions. The “Near My Stop”
+                  decision only came from listening to how people described their days. I also learned that labels are
+                  design work: a word like “Occupancy” makes sense to a builder but not to a tired student.
+                </p>
+                <p>
+                  With more time, I would test the live crowd updates with real students over several weeks and add
+                  accessibility details to each spot, such as step-free routes and adjustable seating.
+                </p>
+              </section>
+
+              <section class="case-section" aria-labelledby="credits">
+                <h2 id="credits">Credits &amp; Resources</h2>
+                <ul class="credits">
+                  <li>
+                    Team project by WEB 2500 Group 4.
+                    <!-- TODO: I need to list my teammates' names (with their permission). -->
+                  </li>
+                  <li>
+                    Designed in <a href="https://www.figma.com/">Figma</a> and
+                    <a href="https://www.figma.com/figjam/">FigJam</a>.
+                  </li>
+                  <li>Fonts in the prototype: Poppins and Inter (Google Fonts).</li>
+                  <li>Thank you to the students who took part in our interviews and usability tests.</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+
+          <nav class="case-pager" aria-label="More projects">
+            <a class="pager-link" href="makeup-by-diana.html"
+              ><span class="pager-label"><i class="bi bi-arrow-left" aria-hidden="true"></i> Previous project</span
+              ><span class="pager-title">Makeup by Diana Leyva</span></a
+            >
+            <a class="pager-link pager-next" href="claro.html"
+              ><span class="pager-label">Next project <i class="bi bi-arrow-right" aria-hidden="true"></i></span
+              ><span class="pager-title">Claro</span></a
+            >
+          </nav>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="row gy-3 align-items-center">
+          <div class="col-md-6">
+            <p class="mb-0">&copy; 2026 Paola Leyva. Designed and coded by me with Bootstrap 5 and Sass.</p>
+          </div>
+          <div class="col-md-6">
+            <ul class="footer-links list-unstyled mb-0">
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="/paola-leyva-resume.pdf">Résumé (PDF)</a></li>
+              <li><a href="https://github.com/paolaleyva">GitHub</a></li>
+              <!-- TODO: I need to add my LinkedIn URL. -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./javascripts/main.js"></script>
+  </body>
+</html>

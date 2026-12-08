@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Work | Paola Leyva</title>
+    <meta
+      name="description"
+      content="Portfolio of Paola Leyva: UX research, front-end development, and accessibility case studies."
+    />
+    <script>
+      // Apply the saved or system color theme before the page paints (prevents a flash).
+      document.documentElement.setAttribute(
+        "data-bs-theme",
+        localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+      )
+    </script>
+    <link rel="stylesheet" href="./stylesheets/main.scss" />
+  </head>
+  <body>
+    <a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <nav class="navbar navbar-expand-lg" aria-label="Main">
+        <div class="container">
+          <a class="navbar-brand" href="index.html"
+            ><span class="brand-mark" aria-hidden="true">PL</span> Paola Leyva</a
+          >
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#main-nav"
+            aria-controls="main-nav"
+            aria-expanded="false"
+            aria-label="Menu"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="main-nav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+              <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link active" aria-current="page" href="portfolio.html">Work</a></li>
+              <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+              <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+              <li class="nav-item">
+                <a class="nav-link" href="/paola-leyva-resume.pdf"
+                  >Résumé <span class="visually-hidden">(PDF)</span
+                  ><i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i
+                ></a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://github.com/paolaleyva" aria-label="GitHub"
+                  ><i class="bi bi-github" aria-hidden="true"></i><span class="d-lg-none"> GitHub</span></a
+                >
+              </li>
+              <li class="nav-item">
+                <button class="theme-toggle btn btn-sm" type="button" aria-pressed="false">
+                  <i class="bi bi-moon-stars" aria-hidden="true"></i> <span class="theme-toggle-label">Dark mode</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow">Portfolio</p>
+          <h1>My work</h1>
+          <p class="lead">
+            Five projects from my Web and User Experience degree, including two real sites for real clients. Each case
+            study covers the problem, my process, and what I learned.
+          </p>
+        </div>
+      </section>
+
+      <section class="section pt-0" aria-label="Projects">
+        <div class="container">
+          <div class="filter-bar" role="group" aria-label="Filter projects">
+            <button class="btn btn-filter" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="btn btn-filter" type="button" data-filter="ux" aria-pressed="false">
+              UX research &amp; design
+            </button>
+            <button class="btn btn-filter" type="button" data-filter="dev" aria-pressed="false">Development</button>
+            <button class="btn btn-filter" type="button" data-filter="a11y" aria-pressed="false">Accessibility</button>
+          </div>
+          <p class="filter-status visually-hidden" aria-live="polite"></p>
+          <div class="row g-4 project-grid">
+            <div class="col-md-6 col-lg-4 project-col" data-category="dev a11y">
+              <article class="project-card card h-100" data-category="dev a11y">
+                <div class="project-thumb thumb-ogden-nature-center" aria-hidden="true">
+                  <!-- TODO: I need to swap this icon for a screenshot: <img src="images/ogden-nature-center-thumb.jpg" alt="" width="800" height="500"> -->
+                  <i class="bi bi-tree"></i>
+                </div>
+                <div class="card-body">
+                  <p class="project-meta">WEB 2890 · Fall 2026</p>
+                  <h2 class="h4 card-title">
+                    <a class="stretched-link" href="ogden-nature-center.html">Ogden Nature Center Website Redesign</a>
+                  </h2>
+                  <p class="card-text">A five-page, accessible redesign for Utah’s first nature center.</p>
+                  <ul class="tag-list" aria-label="Skills">
+                    <li>Bootstrap 5</li>
+                    <li>Sass</li>
+                    <li>Figma</li>
+                    <li>WCAG 2.1 AA</li>
+                    <li>Netlify</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+            <div class="col-md-6 col-lg-4 project-col" data-category="dev a11y">
+              <article class="project-card card h-100" data-category="dev a11y">
+                <div class="project-thumb thumb-makeup-by-diana" aria-hidden="true">
+                  <!-- TODO: I need to swap this icon for a screenshot: <img src="images/makeup-by-diana-thumb.jpg" alt="" width="800" height="500"> -->
+                  <i class="bi bi-calendar-heart"></i>
+                </div>
+                <div class="card-body">
+                  <p class="project-meta">WEB 3350 · Summer 2026</p>
+                  <h2 class="h4 card-title">
+                    <a class="stretched-link" href="makeup-by-diana.html">Makeup by Diana Leyva</a>
+                  </h2>
+                  <p class="card-text">A bilingual React booking site with live scheduling that never double-books.</p>
+                  <ul class="tag-list" aria-label="Skills">
+                    <li>React</li>
+                    <li>Firebase</li>
+                    <li>EmailJS</li>
+                    <li>Bilingual</li>
+                    <li>WCAG 2.1 AA</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+            <div class="col-md-6 col-lg-4 project-col" data-category="ux">
+              <article class="project-card card h-100" data-category="ux">
+                <div class="project-thumb thumb-wildcat-study-nooks" aria-hidden="true">
+                  <!-- TODO: I need to swap this icon for a screenshot: <img src="images/wildcat-study-nooks-thumb.jpg" alt="" width="800" height="500"> -->
+                  <i class="bi bi-geo-alt"></i>
+                </div>
+                <div class="card-body">
+                  <p class="project-meta">WEB 2500 · Fall 2026</p>
+                  <h2 class="h4 card-title">
+                    <a class="stretched-link" href="wildcat-study-nooks.html">Wildcat Study Nooks</a>
+                  </h2>
+                  <p class="card-text">
+                    A mobile-first concept that helps Weber State commuters find a study spot that fits their bus
+                    schedule.
+                  </p>
+                  <ul class="tag-list" aria-label="Skills">
+                    <li>UX Research</li>
+                    <li>Personas</li>
+                    <li>Information Architecture</li>
+                    <li>Figma</li>
+                    <li>Usability Testing</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+            <div class="col-md-6 col-lg-4 project-col" data-category="dev a11y">
+              <article class="project-card card h-100" data-category="dev a11y">
+                <div class="project-thumb thumb-claro" aria-hidden="true">
+                  <!-- TODO: I need to swap this icon for a screenshot: <img src="images/claro-thumb.jpg" alt="" width="800" height="500"> -->
+                  <i class="bi bi-check2-square"></i>
+                </div>
+                <div class="card-body">
+                  <p class="project-meta">WEB 1430 · Spring 2026</p>
+                  <h2 class="h4 card-title"><a class="stretched-link" href="claro.html">Claro</a></h2>
+                  <p class="card-text">
+                    A calm “brain manager” in vanilla JavaScript: tasks, notes, and your Google Calendar on one screen.
+                  </p>
+                  <ul class="tag-list" aria-label="Skills">
+                    <li>JavaScript</li>
+                    <li>OOP</li>
+                    <li>Google Calendar API</li>
+                    <li>OAuth 2.0</li>
+                    <li>WCAG 2.2 AA</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+            <div class="col-md-6 col-lg-4 project-col" data-category="dev">
+              <article class="project-card card h-100" data-category="dev">
+                <div class="project-thumb thumb-the-lorem-ipsum" aria-hidden="true">
+                  <!-- TODO: I need to swap this icon for a screenshot: <img src="images/the-lorem-ipsum-thumb.jpg" alt="" width="800" height="500"> -->
+                  <i class="bi bi-newspaper"></i>
+                </div>
+                <div class="card-body">
+                  <p class="project-meta">WEB 2620 · Fall 2026</p>
+                  <h2 class="h4 card-title">
+                    <a class="stretched-link" href="the-lorem-ipsum.html">The Lorem Ipsum</a>
+                  </h2>
+                  <p class="card-text">
+                    A satirical magazine about UX dark patterns, built with modern CSS that works left-to-right and
+                    right-to-left.
+                  </p>
+                  <ul class="tag-list" aria-label="Skills">
+                    <li>Modern CSS</li>
+                    <li>Container Queries</li>
+                    <li>RTL</li>
+                    <li>Tailwind v4</li>
+                    <li>Vite</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="row gy-3 align-items-center">
+          <div class="col-md-6">
+            <p class="mb-0">&copy; 2026 Paola Leyva. Designed and coded by me with Bootstrap 5 and Sass.</p>
+          </div>
+          <div class="col-md-6">
+            <ul class="footer-links list-unstyled mb-0">
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="/paola-leyva-resume.pdf">Résumé (PDF)</a></li>
+              <li><a href="https://github.com/paolaleyva">GitHub</a></li>
+              <!-- TODO: I need to add my LinkedIn URL. -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./javascripts/main.js"></script>
+  </body>
+</html>

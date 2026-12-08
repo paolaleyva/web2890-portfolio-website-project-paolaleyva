@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Claro | Case Study | Paola Leyva</title>
+    <meta
+      name="description"
+      content="Claro case study by Paola Leyva: A calm “brain manager” in vanilla JavaScript that brings tasks, notes, and the week’s Google Calendar events onto one screen."
+    />
+    <script>
+      // Apply the saved or system color theme before the page paints (prevents a flash).
+      document.documentElement.setAttribute(
+        "data-bs-theme",
+        localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+      )
+    </script>
+    <link rel="stylesheet" href="./stylesheets/main.scss" />
+  </head>
+  <body>
+    <a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <nav class="navbar navbar-expand-lg" aria-label="Main">
+        <div class="container">
+          <a class="navbar-brand" href="index.html"
+            ><span class="brand-mark" aria-hidden="true">PL</span> Paola Leyva</a
+          >
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#main-nav"
+            aria-controls="main-nav"
+            aria-expanded="false"
+            aria-label="Menu"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="main-nav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+              <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link active" aria-current="page" href="portfolio.html">Work</a></li>
+              <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+              <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+              <li class="nav-item">
+                <a class="nav-link" href="/paola-leyva-resume.pdf"
+                  >Résumé <span class="visually-hidden">(PDF)</span
+                  ><i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i
+                ></a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://github.com/paolaleyva" aria-label="GitHub"
+                  ><i class="bi bi-github" aria-hidden="true"></i><span class="d-lg-none"> GitHub</span></a
+                >
+              </li>
+              <li class="nav-item">
+                <button class="theme-toggle btn btn-sm" type="button" aria-pressed="false">
+                  <i class="bi bi-moon-stars" aria-hidden="true"></i> <span class="theme-toggle-label">Dark mode</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <article class="case-study">
+        <header class="case-hero">
+          <div class="container">
+            <nav aria-label="Breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="portfolio.html">Work</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Claro</li>
+              </ol>
+            </nav>
+            <p class="eyebrow">WEB 1430 · Spring 2026</p>
+            <h1>Claro</h1>
+            <p class="lead">
+              A calm “brain manager” in vanilla JavaScript that brings tasks, notes, and the week’s Google Calendar
+              events onto one screen.
+            </p>
+            <ul class="tag-list" aria-label="Skills">
+              <li>JavaScript</li>
+              <li>OOP</li>
+              <li>Google Calendar API</li>
+              <li>OAuth 2.0</li>
+              <li>WCAG 2.2 AA</li>
+            </ul>
+            <div class="case-links">
+              <a class="btn btn-outline-primary" href="https://github.com/paolaleyva/claro-app"
+                ><i class="bi bi-github" aria-hidden="true"></i> Code on GitHub</a
+              >
+            </div>
+          </div>
+        </header>
+
+        <div class="container">
+          <!-- TODO: I need to swap this placeholder for the real image (with width, height, and alt text). -->
+          <figure class="todo-figure">
+            <p><i class="bi bi-image" aria-hidden="true"></i> To add: Claro’s three-panel dashboard on a laptop</p>
+          </figure>
+
+          <section class="glance" aria-labelledby="glance-heading">
+            <h2 id="glance-heading" class="visually-hidden">Project at a glance</h2>
+            <dl class="glance-grid">
+              <div class="glance-item">
+                <dt>Role</dt>
+                <dd>Solo designer and developer</dd>
+              </div>
+              <div class="glance-item">
+                <dt>Timeline</dt>
+                <dd>Spring 2026; planned over 5 days, built in about one</dd>
+              </div>
+              <div class="glance-item">
+                <dt>Tools</dt>
+                <dd>
+                  HTML, CSS, JavaScript (ES6 classes), Google Identity Services (OAuth 2.0), Google Calendar API, Fetch
+                  API, localStorage, Netlify
+                </dd>
+              </div>
+              <div class="glance-item">
+                <dt>Team</dt>
+                <dd>Solo</dd>
+              </div>
+              <div class="glance-item">
+                <dt>Result</dt>
+                <dd>From 5 axe violations to 0 (WCAG 2.2 AA), plus an XSS fix</dd>
+              </div>
+            </dl>
+          </section>
+
+          <div class="row justify-content-center">
+            <div class="col-lg-9 col-xl-8 case-body">
+              <section class="case-section" aria-labelledby="overview">
+                <h2 id="overview">Overview &amp; Context</h2>
+                <p>
+                  Claro is a personal productivity web app that combines a to-do list, a quick-notes panel, and the next
+                  seven days from your Google Calendar. I built it as my WEB 1430 Client Side Programming final project.
+                  I wanted one quiet place to see what I need to do, jot down ideas, and check what’s coming up, without
+                  opening three different apps.
+                </p>
+              </section>
+
+              <section class="case-section" aria-labelledby="problem">
+                <h2 id="problem">The Problem</h2>
+                <p>
+                  Most productivity tools are either too simple (a list with no context) or too heavy (dashboards that
+                  need setup). I wanted something in between.
+                </p>
+                <p class="callout">
+                  It had to save tasks and notes instantly with no account of its own, show my real calendar, and only
+                  ever read that calendar, never change it.
+                </p>
+              </section>
+
+              <section class="case-section" aria-labelledby="process">
+                <h2 id="process">Process &amp; Research</h2>
+                <h3>Proposal and scope</h3>
+                <p>
+                  I wrote a proposal listing the core features (tasks, notes, calendar), the technologies, and a
+                  five-day timeline. The calendar integration went beyond the course requirements.
+                </p>
+                <h3>Object-oriented architecture</h3>
+                <p>
+                  I split the code into models (<code>Task</code>, <code>Note</code>, <code>CalendarEvent</code>),
+                  managers that handle data and storage (<code>TaskManager</code>, <code>NoteManager</code>,
+                  <code>CalendarManager</code>), and a <code>UIController</code> that owns all the DOM work. Each class
+                  has one job, so rendering bugs and data bugs live in different places.
+                </p>
+                <!-- TODO: I need to swap this placeholder for the real image (with width, height, and alt text). -->
+                <figure class="todo-figure">
+                  <p><i class="bi bi-image" aria-hidden="true"></i> To add: class diagram</p>
+                </figure>
+                <h3>Persistence</h3>
+                <p>
+                  Tasks and notes save to localStorage. Notes auto-save on a short debounce, so typing never lags, and a
+                  small “saved” indicator confirms it.
+                </p>
+                <h3>Google Calendar via OAuth 2.0</h3>
+                <p>
+                  I registered the app in Google Cloud Console, set up Google Identity Services, and requested only the
+                  <code>calendar.readonly</code> scope. Events load with fetch and async/await, then appear as chips in
+                  a “this week” banner and as a list grouped by day.
+                </p>
+                <!-- TODO: I need to swap this placeholder for the real image (with width, height, and alt text). -->
+                <figure class="todo-figure">
+                  <p><i class="bi bi-image" aria-hidden="true"></i> To add: code snippet of the Calendar API fetch</p>
+                </figure>
+                <h3>Visual design</h3>
+                <p>
+                  A warm cream palette, Fraunces for headings, and a monospace body font give it a calm, notebook feel.
+                  The grid collapses from three panels to two to one on smaller screens.
+                </p>
+                <!-- TODO: I need to swap this placeholder for the real image (with width, height, and alt text). -->
+                <figure class="todo-figure">
+                  <p>
+                    <i class="bi bi-image" aria-hidden="true"></i> To add: screenshots at desktop, tablet, and phone
+                    widths
+                  </p>
+                </figure>
+              </section>
+
+              <section class="case-section" aria-labelledby="challenges">
+                <h2 id="challenges">Challenges &amp; Iteration</h2>
+                <h3>OAuth after deployment</h3>
+                <p>
+                  The hardest part was getting OAuth working once deployed: the sign-in flow, the access token, and the
+                  Google Cloud settings all have to agree before a single event loads.
+                </p>
+                <!-- TODO: I need to add the specific OAuth error I hit and how I fixed it. -->
+                <h3>A security bug found in my own audit</h3>
+                <p>
+                  The bigger lesson came later, when I audited Claro for my portfolio. The week banner put event titles
+                  on the page with <code>innerHTML</code>. Anyone who invites you to an event controls its title, so a
+                  title containing HTML could run code inside the app. I proved it with a test event titled with an
+                  <code>&lt;img onerror&gt;</code> tag, and the script ran.
+                </p>
+                <div class="before-after">
+                  <figure class="case-figure">
+                    <img
+                      src="images/claro-xss-before.png"
+                      alt="Before: the This Week banner. One event chip shows a broken image icon where the injected HTML tag was rendered."
+                      width="1400"
+                      height="68"
+                      loading="lazy"
+                    />
+                    <figcaption>
+                      <strong>Before:</strong> the event title is parsed as HTML, so a broken image appears and the
+                      script runs
+                    </figcaption>
+                  </figure>
+                  <figure class="case-figure">
+                    <img
+                      src="images/claro-xss-after.png"
+                      alt="After: the same This Week banner. The event title now shows the tag as plain text, with no image."
+                      width="1400"
+                      height="68"
+                      loading="lazy"
+                    />
+                    <figcaption><strong>After:</strong> the same title displays as harmless text</figcaption>
+                  </figure>
+                </div>
+                <figure class="code-figure">
+                  <figcaption>Untrusted calendar text is now added as text, never parsed as HTML</figcaption>
+                  <pre><code class="language-js">// Before: untrusted API text parsed as HTML
+chip.innerHTML = `&lt;span class="week-chip-dot"&gt;&lt;/span&gt;${evt.formattedDate} · ${evt.title}`;
+
+// After: build the nodes and add the title as text only
+const dot = document.createElement('span');
+dot.className = 'week-chip-dot';
+dot.setAttribute('aria-hidden', 'true');
+chip.append(dot, `${evt.formattedDate} · ${evt.title}`);</code></pre>
+                </figure>
+                <h3>Accessible task controls</h3>
+                <p>
+                  Every task’s checkbox was a 16px button named “Mark complete,” so a screen reader user heard the same
+                  label over and over with no task name. The delete button was invisible until a mouse hovered over it.
+                  Now each control is named after its task, reports its checked state, meets the 24px minimum target
+                  size, and stays visible for keyboard and touch users.
+                </p>
+                <figure class="code-figure">
+                  <figcaption>Each control is named after its task and reports its state</figcaption>
+                  <pre><code class="language-js">// Before
+checkbox.setAttribute('aria-label', task.done ? 'Mark incomplete' : 'Mark complete');
+del.setAttribute('aria-label', 'Delete task');
+
+// After
+checkbox.setAttribute('role', 'checkbox');
+checkbox.setAttribute('aria-checked', String(task.done));
+checkbox.setAttribute('aria-label', task.text);
+del.setAttribute('aria-label', `Delete: ${task.text}`);</code></pre>
+                </figure>
+                <figure class="code-figure">
+                  <figcaption>The delete button now shows on keyboard focus and on touch screens</figcaption>
+                  <pre><code class="language-css">/* Before: delete only appeared on mouse hover */
+.todo-item:hover .todo-delete { opacity: 1; }
+
+/* After: also on keyboard focus, and always on touch screens */
+.todo-item:hover .todo-delete,
+.todo-item:focus-within .todo-delete { opacity: 1; }
+
+@media (hover: none) {
+  .todo-delete { opacity: 1; }
+}</code></pre>
+                </figure>
+                <p>
+                  In the same pass I fixed four contrast failures, added a visible focus outline, gave the page a real
+                  <code>h1</code>, and loaded the DM Mono font the CSS had always asked for. The app went from 5 axe
+                  violations to 0.
+                </p>
+              </section>
+
+              <section class="case-section" aria-labelledby="solution">
+                <h2 id="solution">The Solution</h2>
+                <p>
+                  Claro signs in with Google, then shows tasks, notes, and the next seven days of events on one screen.
+                  It reads the calendar without changing it, saves everything instantly, works from phone to desktop,
+                  and now meets WCAG 2.2 AA in automated testing.
+                </p>
+              </section>
+
+              <section class="case-section" aria-labelledby="lessons">
+                <h2 id="lessons">Lessons Learned</h2>
+                <p>
+                  Building without a framework taught me what React later did for me: state, rendering, and events. It
+                  also made me treat any data from an API as untrusted, because the security bug came from a convenient
+                  one-liner.
+                </p>
+                <p>
+                  With more time, I would sync tasks across devices instead of keeping them in one browser, handle
+                  expired tokens without a fresh sign-in, and let users add events to their calendar.
+                </p>
+              </section>
+
+              <section class="case-section" aria-labelledby="credits">
+                <h2 id="credits">Credits &amp; Resources</h2>
+                <ul class="credits">
+                  <li>
+                    <a href="https://developers.google.com/calendar">Google Calendar API</a> and
+                    <a href="https://developers.google.com/identity/gsi/web">Google Identity Services</a>.
+                  </li>
+                  <li>Fonts: Fraunces and DM Mono (Google Fonts).</li>
+                  <li>Accessibility testing with <a href="https://github.com/dequelabs/axe-core">axe-core</a>.</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+
+          <nav class="case-pager" aria-label="More projects">
+            <a class="pager-link" href="wildcat-study-nooks.html"
+              ><span class="pager-label"><i class="bi bi-arrow-left" aria-hidden="true"></i> Previous project</span
+              ><span class="pager-title">Wildcat Study Nooks</span></a
+            >
+            <a class="pager-link pager-next" href="the-lorem-ipsum.html"
+              ><span class="pager-label">Next project <i class="bi bi-arrow-right" aria-hidden="true"></i></span
+              ><span class="pager-title">The Lorem Ipsum</span></a
+            >
+          </nav>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="row gy-3 align-items-center">
+          <div class="col-md-6">
+            <p class="mb-0">&copy; 2026 Paola Leyva. Designed and coded by me with Bootstrap 5 and Sass.</p>
+          </div>
+          <div class="col-md-6">
+            <ul class="footer-links list-unstyled mb-0">
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="/paola-leyva-resume.pdf">Résumé (PDF)</a></li>
+              <li><a href="https://github.com/paolaleyva">GitHub</a></li>
+              <!-- TODO: I need to add my LinkedIn URL. -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./javascripts/main.js"></script>
+  </body>
+</html>

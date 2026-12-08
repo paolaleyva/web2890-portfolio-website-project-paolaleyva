@@ -26,6 +26,15 @@ export default defineConfig({
       input
     },
   },
+  css: {
+    preprocessorOptions: {
+      scss: {
+        // Bootstrap 5.3 still uses @import; hide its Sass deprecation noise
+        quietDeps: true,
+        silenceDeprecations: ["import", "global-builtin", "color-functions", "if-function"],
+      },
+    },
+  },
   server: {
     port: 8080,
     open: "/",

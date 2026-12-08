@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Lorem Ipsum | Case Study | Paola Leyva</title>
+    <meta
+      name="description"
+      content="The Lorem Ipsum case study by Paola Leyva: A satirical online magazine about UX dark patterns, built as a component library of modern CSS: right-to-left ready, container-aware, and free of layout shift."
+    />
+    <script>
+      // Apply the saved or system color theme before the page paints (prevents a flash).
+      document.documentElement.setAttribute(
+        "data-bs-theme",
+        localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+      )
+    </script>
+    <link rel="stylesheet" href="./stylesheets/main.scss" />
+  </head>
+  <body>
+    <a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <nav class="navbar navbar-expand-lg" aria-label="Main">
+        <div class="container">
+          <a class="navbar-brand" href="index.html"
+            ><span class="brand-mark" aria-hidden="true">PL</span> Paola Leyva</a
+          >
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#main-nav"
+            aria-controls="main-nav"
+            aria-expanded="false"
+            aria-label="Menu"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="main-nav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+              <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link active" aria-current="page" href="portfolio.html">Work</a></li>
+              <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+              <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+              <li class="nav-item">
+                <a class="nav-link" href="/paola-leyva-resume.pdf"
+                  >Résumé <span class="visually-hidden">(PDF)</span
+                  ><i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i
+                ></a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://github.com/paolaleyva" aria-label="GitHub"
+                  ><i class="bi bi-github" aria-hidden="true"></i><span class="d-lg-none"> GitHub</span></a
+                >
+              </li>
+              <li class="nav-item">
+                <button class="theme-toggle btn btn-sm" type="button" aria-pressed="false">
+                  <i class="bi bi-moon-stars" aria-hidden="true"></i> <span class="theme-toggle-label">Dark mode</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <article class="case-study">
+        <header class="case-hero">
+          <div class="container">
+            <nav aria-label="Breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="portfolio.html">Work</a></li>
+                <li class="breadcrumb-item active" aria-current="page">The Lorem Ipsum</li>
+              </ol>
+            </nav>
+            <p class="eyebrow">WEB 2620 · Fall 2026</p>
+            <h1>The Lorem Ipsum</h1>
+            <p class="lead">
+              A satirical online magazine about UX dark patterns, built as a component library of modern CSS:
+              right-to-left ready, container-aware, and free of layout shift.
+            </p>
+            <ul class="tag-list" aria-label="Skills">
+              <li>Modern CSS</li>
+              <li>Container Queries</li>
+              <li>RTL</li>
+              <li>Tailwind v4</li>
+              <li>Vite</li>
+            </ul>
+          </div>
+        </header>
+
+        <div class="container">
+          <!-- TODO: I need to swap this placeholder for the real image (with width, height, and alt text). -->
+          <figure class="todo-figure">
+            <p><i class="bi bi-image" aria-hidden="true"></i> To add: the home page in LTR and RTL side by side</p>
+          </figure>
+
+          <section class="glance" aria-labelledby="glance-heading">
+            <h2 id="glance-heading" class="visually-hidden">Project at a glance</h2>
+            <dl class="glance-grid">
+              <div class="glance-item">
+                <dt>Role</dt>
+                <dd>Solo front-end developer</dd>
+              </div>
+              <div class="glance-item">
+                <dt>Timeline</dt>
+                <dd>Fall 2026, across two midterms and a final</dd>
+              </div>
+              <div class="glance-item">
+                <dt>Tools</dt>
+                <dd>HTML, modern CSS, Sass, Tailwind CSS v4, Vite, Git and GitHub</dd>
+              </div>
+              <div class="glance-item">
+                <dt>Team</dt>
+                <dd>Solo</dd>
+              </div>
+              <div class="glance-item">
+                <dt>Result</dt>
+                <dd>Layouts flip between LTR and RTL with no extra CSS</dd>
+              </div>
+            </dl>
+          </section>
+
+          <div class="row justify-content-center">
+            <div class="col-lg-9 col-xl-8 case-body">
+              <section class="case-section" aria-labelledby="overview">
+                <h2 id="overview">Overview &amp; Context</h2>
+                <p>
+                  The Lorem Ipsum is a multi-page satirical publication that pokes fun at manipulative UX, such as fake
+                  countdown timers and hard-to-cancel subscriptions. I built it across WEB 2620 Advanced CSS, with each
+                  midterm adding a layer and the final project putting it together. It exists to prove I can architect
+                  CSS for a real editorial site, not just style a single page.
+                </p>
+              </section>
+
+              <section class="case-section" aria-labelledby="problem">
+                <h2 id="problem">The Problem</h2>
+                <p>
+                  News and magazine sites have hard layout requirements. They are read in many languages, including
+                  right-to-left ones such as Arabic and Hebrew. The same card has to work in a wide hero and a narrow
+                  sidebar. Ads load late and push content around while people read.
+                </p>
+                <p class="callout">
+                  The brief was to build a site that handles all three, ships a small CSS file, and still has a distinct
+                  look instead of generic framework styling.
+                </p>
+              </section>
+
+              <section class="case-section" aria-labelledby="process">
+                <h2 id="process">Process &amp; Research</h2>
+                <h3>A navigation that works in both directions</h3>
+                <p>
+                  For my first assignment I built the site navigation with Flexbox, using only logical properties and
+                  relative units (rem, em, ch, %), and no viewport media queries. Setting <code>dir="rtl"</code> flips
+                  the whole layout with no extra CSS.
+                </p>
+                <!-- TODO: I need to swap this placeholder for the real image (with width, height, and alt text). -->
+                <figure class="todo-figure">
+                  <p>
+                    <i class="bi bi-image" aria-hidden="true"></i> To add: code snippet: logical properties in the nav
+                  </p>
+                </figure>
+                <h3>Components that respond to their container</h3>
+                <p>
+                  Midterm 01 added container queries and subgrid, so a story card adapts to the space it is placed in,
+                  wherever that is on the page.
+                </p>
+                <!-- TODO: I need to swap this placeholder for the real image (with width, height, and alt text). -->
+                <figure class="todo-figure">
+                  <p>
+                    <i class="bi bi-image" aria-hidden="true"></i> To add: the same card in a wide and a narrow
+                    container
+                  </p>
+                </figure>
+                <h3>Keeping the cascade under control</h3>
+                <p>
+                  Midterm 02 added cascade layers and <code>@scope</code>, so component styles can’t leak into each
+                  other, plus scroll-driven animation.
+                </p>
+                <h3>Design tokens with Tailwind v4</h3>
+                <p>
+                  For the final, I put the site’s colors, type, and spacing into Tailwind’s <code>@theme</code> block,
+                  so utilities come from my design system instead of Tailwind’s defaults. Vite strips out anything
+                  unused.
+                </p>
+                <!-- TODO: I need to swap this placeholder for the real image (with width, height, and alt text). -->
+                <figure class="todo-figure">
+                  <p><i class="bi bi-image" aria-hidden="true"></i> To add: code snippet of the @theme tokens</p>
+                </figure>
+                <h3>Required pages</h3>
+                <!-- TODO: I need to confirm this matches my final build. -->
+                <p>
+                  A home page with eight story cards, four article pages with different layouts, a custom 404 page, and
+                  a subscribe page with a pop-up.
+                </p>
+              </section>
+
+              <section class="case-section" aria-labelledby="challenges">
+                <h2 id="challenges">Challenges &amp; Iteration</h2>
+                <!-- TODO: I need to rewrite this roadblock in my own words if it happened differently (for example the ad-slot layout shift or a container query bug). -->
+                <p>
+                  My first navigation was written the way I had always written CSS, with properties such as
+                  <code>margin-left</code> and <code>padding-right</code>. When I switched the page to right-to-left,
+                  the spacing stayed on the wrong side and the active-link styling pointed the wrong way.
+                </p>
+                <p>
+                  I rewrote every physical property as a logical one (for example, <code>margin-inline-start</code>,
+                  <code>padding-inline</code>, and <code>border-inline-start</code>). Then I tested by flipping
+                  <code>dir</code> back and forth until nothing moved unexpectedly. It changed how I think about CSS: I
+                  now describe layout as start and end, not left and right.
+                </p>
+                <!-- TODO: I need to swap this placeholder for the real image (with width, height, and alt text). -->
+                <figure class="todo-figure">
+                  <p>
+                    <i class="bi bi-image" aria-hidden="true"></i> To add: before and after: the nav in RTL with
+                    physical vs. logical properties
+                  </p>
+                </figure>
+              </section>
+
+              <section class="case-section" aria-labelledby="solution">
+                <h2 id="solution">The Solution</h2>
+                <p>
+                  The Lorem Ipsum is a working editorial site whose components flip cleanly between left-to-right and
+                  right-to-left. Cards adapt to their container, and ad slots reserve their space with
+                  <code>aspect-ratio</code>, so the layout doesn’t jump when an ad loads. Its look comes entirely from
+                  my own design tokens.
+                </p>
+                <!-- TODO: I need to add my Lighthouse CLS score here. -->
+              </section>
+
+              <section class="case-section" aria-labelledby="lessons">
+                <h2 id="lessons">Lessons Learned</h2>
+                <p>
+                  Modern CSS can now handle layout jobs that used to need JavaScript or many media queries, but only if
+                  the architecture is planned up front, with layers, tokens, and logical properties. Satire was also a
+                  fun way to study dark patterns: to parody them well, I had to understand exactly why they work on
+                  people.
+                </p>
+                <p>
+                  With more time, I would run a full accessibility audit in both directions, add a real Arabic or
+                  Spanish translation to test the RTL work with native speakers, and document the components in a small
+                  style guide.
+                </p>
+              </section>
+
+              <section class="case-section" aria-labelledby="credits">
+                <h2 id="credits">Credits &amp; Resources</h2>
+                <ul class="credits">
+                  <li>
+                    Built with <a href="https://tailwindcss.com/">Tailwind CSS v4</a>,
+                    <a href="https://sass-lang.com/">Sass</a>, and <a href="https://vite.dev/">Vite</a>.
+                  </li>
+                  <li>
+                    <!-- TODO: I need to credit any fonts, images, or icons I used in The Lorem Ipsum. -->Images and fonts: TODO, I need to list the sources.
+                  </li>
+                </ul>
+              </section>
+            </div>
+          </div>
+
+          <nav class="case-pager" aria-label="More projects">
+            <a class="pager-link" href="claro.html"
+              ><span class="pager-label"><i class="bi bi-arrow-left" aria-hidden="true"></i> Previous project</span
+              ><span class="pager-title">Claro</span></a
+            >
+            <a class="pager-link pager-next" href="ogden-nature-center.html"
+              ><span class="pager-label">Next project <i class="bi bi-arrow-right" aria-hidden="true"></i></span
+              ><span class="pager-title">Ogden Nature Center Website Redesign</span></a
+            >
+          </nav>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="row gy-3 align-items-center">
+          <div class="col-md-6">
+            <p class="mb-0">&copy; 2026 Paola Leyva. Designed and coded by me with Bootstrap 5 and Sass.</p>
+          </div>
+          <div class="col-md-6">
+            <ul class="footer-links list-unstyled mb-0">
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="/paola-leyva-resume.pdf">Résumé (PDF)</a></li>
+              <li><a href="https://github.com/paolaleyva">GitHub</a></li>
+              <!-- TODO: I need to add my LinkedIn URL. -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./javascripts/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Makeup by Diana Leyva | Case Study | Paola Leyva</title>
+    <meta
+      name="description"
+      content="Makeup by Diana Leyva case study by Paola Leyva: A bilingual React booking and portfolio site for a licensed makeup artist, with live scheduling that never double-books."
+    />
+    <script>
+      // Apply the saved or system color theme before the page paints (prevents a flash).
+      document.documentElement.setAttribute(
+        "data-bs-theme",
+        localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+      )
+    </script>
+    <link rel="stylesheet" href="./stylesheets/main.scss" />
+  </head>
+  <body>
+    <a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <nav class="navbar navbar-expand-lg" aria-label="Main">
+        <div class="container">
+          <a class="navbar-brand" href="index.html"
+            ><span class="brand-mark" aria-hidden="true">PL</span> Paola Leyva</a
+          >
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#main-nav"
+            aria-controls="main-nav"
+            aria-expanded="false"
+            aria-label="Menu"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="main-nav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+              <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link active" aria-current="page" href="portfolio.html">Work</a></li>
+              <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+              <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+              <li class="nav-item">
+                <a class="nav-link" href="/paola-leyva-resume.pdf"
+                  >Résumé <span class="visually-hidden">(PDF)</span
+                  ><i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i
+                ></a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://github.com/paolaleyva" aria-label="GitHub"
+                  ><i class="bi bi-github" aria-hidden="true"></i><span class="d-lg-none"> GitHub</span></a
+                >
+              </li>
+              <li class="nav-item">
+                <button class="theme-toggle btn btn-sm" type="button" aria-pressed="false">
+                  <i class="bi bi-moon-stars" aria-hidden="true"></i> <span class="theme-toggle-label">Dark mode</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <article class="case-study">
+        <header class="case-hero">
+          <div class="container">
+            <nav aria-label="Breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="portfolio.html">Work</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Makeup by Diana Leyva</li>
+              </ol>
+            </nav>
+            <p class="eyebrow">WEB 3350 · Summer 2026</p>
+            <h1>Makeup by Diana Leyva</h1>
+            <p class="lead">
+              A bilingual React booking and portfolio site for a licensed makeup artist, with live scheduling that never
+              double-books.
+            </p>
+            <ul class="tag-list" aria-label="Skills">
+              <li>React</li>
+              <li>Firebase</li>
+              <li>EmailJS</li>
+              <li>Bilingual</li>
+              <li>WCAG 2.1 AA</li>
+            </ul>
+            <div class="case-links">
+              <a class="btn btn-primary" href="https://makeupbydiana.netlify.app/"
+                ><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Live site</a
+              >
+              <a class="btn btn-outline-primary" href="https://github.com/paolaleyva/makeupbydiana-react"
+                ><i class="bi bi-github" aria-hidden="true"></i> Code on GitHub</a
+              >
+            </div>
+          </div>
+        </header>
+
+        <div class="container">
+          <!-- TODO: I need to swap this placeholder for the real image (with width, height, and alt text). -->
+          <figure class="todo-figure">
+            <p>
+              <i class="bi bi-image" aria-hidden="true"></i> To add: the home page in light and dark mode, English and
+              Spanish
+            </p>
+          </figure>
+
+          <section class="glance" aria-labelledby="glance-heading">
+            <h2 id="glance-heading" class="visually-hidden">Project at a glance</h2>
+            <dl class="glance-grid">
+              <div class="glance-item">
+                <dt>Role</dt>
+                <dd>Solo designer and full-stack front-end developer</dd>
+              </div>
+              <div class="glance-item">
+                <dt>Timeline</dt>
+                <dd>Summer 2026</dd>
+              </div>
+              <div class="glance-item">
+                <dt>Tools</dt>
+                <dd>React, Vite, React Router, Firebase Realtime Database, EmailJS, Context API, Netlify, GitHub</dd>
+              </div>
+              <div class="glance-item">
+                <dt>Client</dt>
+                <dd>Diana Leyva</dd>
+              </div>
+              <div class="glance-item">
+                <dt>Result</dt>
+                <dd>0 axe violations in both languages and both themes</dd>
+              </div>
+            </dl>
+          </section>
+
+          <div class="row justify-content-center">
+            <div class="col-lg-9 col-xl-8 case-body">
+              <section class="case-section" aria-labelledby="overview">
+                <h2 id="overview">Overview &amp; Context</h2>
+                <p>
+                  Makeup by Diana Leyva is the website for my sister Diana, a licensed makeup artist, hairstylist, and
+                  brow and lash technician based in Orem, Utah. She serves both English- and Spanish-speaking clients,
+                  and her work ranges from quick brow appointments to weddings and quinceañeras. I built the site as my
+                  WEB 3350 final project so clients could see her work and book in the language they’re most comfortable
+                  with.
+                </p>
+              </section>
+
+              <section class="case-section" aria-labelledby="problem">
+                <h2 id="problem">The Problem</h2>
+                <p>
+                  Diana offers two very different kinds of service. Brow and lash appointments are short, priced, and
+                  can be booked right away. Hair and makeup for events need a conversation first: dates, locations,
+                  group size, and a contract. One generic contact form handled both badly. Clients also needed to trust
+                  the site in Spanish, not just see a machine-translated page.
+                </p>
+                <p class="callout">
+                  <strong>Goal:</strong> let clients browse her work and either book an appointment instantly or send an
+                  event inquiry, in English or Spanish, without any back-and-forth to find a time.
+                </p>
+              </section>
+
+              <section class="case-section" aria-labelledby="process">
+                <h2 id="process">Process &amp; Research</h2>
+                <h3>Scoping with the client</h3>
+                <p>
+                  I wrote a project proposal and mapped Diana’s actual workflow: which services are instant and which
+                  need approval.
+                </p>
+                <h3>Information architecture</h3>
+                <p>
+                  Five routed pages: Home, Portfolio, Book a Lash/Brow Service, Hair &amp; Makeup Inquiry, and Contact.
+                </p>
+                <!-- TODO: I need to swap this placeholder for the real image (with width, height, and alt text). -->
+                <figure class="todo-figure">
+                  <p>
+                    <i class="bi bi-image" aria-hidden="true"></i> To add: sitemap or user flow for both booking paths
+                  </p>
+                </figure>
+                <h3>Bilingual by design</h3>
+                <p>
+                  A full-screen language gate asks first-time visitors to choose English or Spanish. A
+                  <code>LanguageContext</code> serves every string from one translation file, and the choice is saved to
+                  localStorage. A separate <code>ThemeContext</code> handles light and dark mode.
+                </p>
+                <h3>Live scheduling</h3>
+                <p>
+                  Available times come from Firebase Realtime Database. Booking uses a Firebase transaction, so if two
+                  clients pick the same slot at the same moment, only one wins and the other is told right away.
+                </p>
+                <!-- TODO: I need to swap this placeholder for the real image (with width, height, and alt text). -->
+                <figure class="todo-figure">
+                  <p>
+                    <i class="bi bi-image" aria-hidden="true"></i> To add: code snippet of the runTransaction booking
+                    logic
+                  </p>
+                </figure>
+                <h3>Confirmation emails</h3>
+                <p>
+                  EmailJS sends emails to both the client and Diana from one shared template. It branches on who is
+                  receiving it and what kind of request it is, which keeps the setup to a single template.
+                </p>
+                <h3>A mid-project pivot</h3>
+                <p>
+                  My first build used one booking form for everything. Once I mapped how events really work, I split it
+                  into two paths: instant booking with live slots for brows and lashes, and an inquiry form for
+                  weddings, quinceañeras, and other events that Diana approves by hand.
+                </p>
+                <!-- TODO: I need to swap this placeholder for the real image (with width, height, and alt text). -->
+                <figure class="todo-figure">
+                  <p>
+                    <i class="bi bi-image" aria-hidden="true"></i> To add: before and after: one generic form vs. the
+                    two booking paths
+                  </p>
+                </figure>
+              </section>
+
+              <section class="case-section" aria-labelledby="challenges">
+                <h2 id="challenges">Challenges &amp; Iteration</h2>
+                <h3>Disappearing button text in Safari</h3>
+                <p>
+                  In Safari, the text on my main buttons disappeared. The buttons were links styled with
+                  <code>.btn--primary { color: #fff }</code>, and they looked fine in Chrome. I traced it to one of my
+                  own link rules, which used <code>a:-webkit-any-link:not(...)</code>. That selector had higher
+                  specificity than the button class, so in Safari it won and turned the white text the same color as the
+                  background.
+                </p>
+                <p>
+                  I fixed it by splitting the color and text-decoration rules onto separate selectors so the button
+                  class could win. I learned to test in more than one browser engine, and to reason about specificity
+                  instead of reaching for <code>!important</code>.
+                </p>
+                <h3>An accessibility audit after the semester</h3>
+                <p>
+                  After the semester, I ran an axe-core audit (WCAG 2.1 AA) on all six routes at desktop and phone
+                  widths and found more to fix. In dark mode, the main buttons were white text on light pink, a 1.58:1
+                  contrast, far below the 4.5:1 that WCAG requires. The most important button on the site was the
+                  hardest to read.
+                </p>
+                <div class="before-after">
+                  <figure class="case-figure">
+                    <img
+                      src="images/makeup-contrast-before.png"
+                      alt="Before: two dark-mode buttons. The primary button has white text on light pink and is hard to read."
+                      width="900"
+                      height="180"
+                      loading="lazy"
+                    />
+                    <figcaption><strong>Before:</strong> white text on pink, 1.58:1</figcaption>
+                  </figure>
+                  <figure class="case-figure">
+                    <img
+                      src="images/makeup-contrast-after.png"
+                      alt="After: the same dark-mode buttons. The primary button now has dark plum text on light pink and is easy to read."
+                      width="900"
+                      height="180"
+                      loading="lazy"
+                    />
+                    <figcaption><strong>After:</strong> dark plum text on pink, 10.9:1</figcaption>
+                  </figure>
+                </div>
+                <p>
+                  The fix adds a color token for text that sits on the accent color, so each theme picks a readable
+                  pairing.
+                </p>
+                <figure class="code-figure">
+                  <figcaption>Each theme now defines its own on-accent text color</figcaption>
+                  <pre><code class="language-css">/* Before: one hard-coded text color for both themes */
+.btn--primary {
+  background: var(--accent-strong);
+  color: #fff; /* 1.58:1 on dark mode's #eec3ca */
+}
+
+/* After: each theme defines its own on-accent color */
+:root,
+[data-theme="light"] { --accent-strong: #9c5563; --on-accent: #ffffff; } /* 5.39:1 */
+[data-theme="dark"]  { --accent-strong: #eec3ca; --on-accent: #221820; } /* 10.9:1 */
+
+.btn--primary {
+  background: var(--accent-strong);
+  color: var(--on-accent);
+}</code></pre>
+                </figure>
+                <p>
+                  In the same pass I fixed the language toggle’s accessible name so it starts with its visible text
+                  (“ES, ver en español”), marked Spanish text with <code>lang="es"</code>, moved focus into the language
+                  dialog when it opens, and fixed a bug that briefly showed the previous day’s booked slots when
+                  switching dates.
+                </p>
+              </section>
+
+              <section class="case-section" aria-labelledby="solution">
+                <h2 id="solution">The Solution</h2>
+                <p>
+                  The live site gives clients a portfolio, instant brow and lash booking with real-time availability,
+                  and an event inquiry form, all in English or Spanish and in light or dark mode. Diana and the client
+                  both get a confirmation email, and the transaction-based booking means she never has to untangle a
+                  double booking.
+                </p>
+                <!-- TODO: I need to swap this placeholder for the real image (with width, height, and alt text). -->
+                <figure class="todo-figure">
+                  <p>
+                    <i class="bi bi-image" aria-hidden="true"></i> To add: high-fidelity screenshots of the booking flow
+                    on mobile
+                  </p>
+                </figure>
+              </section>
+
+              <section class="case-section" aria-labelledby="lessons">
+                <h2 id="lessons">Lessons Learned</h2>
+                <p>
+                  Building for a real person taught me that the client’s workflow should shape the architecture: the
+                  two-path booking only made sense after I understood how events differ from appointments. I also
+                  learned that every combination of theme and language needs testing, since the dark-mode contrast bug
+                  only appeared in one of the four.
+                </p>
+                <p>
+                  With more time, I would build a simple dashboard for Diana to manage and cancel bookings, tighten the
+                  Firebase security rules, and add automated tests for the booking flow.
+                </p>
+              </section>
+
+              <section class="case-section" aria-labelledby="credits">
+                <h2 id="credits">Credits &amp; Resources</h2>
+                <ul class="credits">
+                  <li>Client and content: Diana Leyva.</li>
+                  <li>
+                    Built with <a href="https://react.dev/">React</a>, <a href="https://vite.dev/">Vite</a>, and
+                    <a href="https://reactrouter.com/">React Router</a>.
+                  </li>
+                  <li>
+                    Live scheduling with <a href="https://firebase.google.com/">Firebase Realtime Database</a>;
+                    confirmation emails with <a href="https://www.emailjs.com/">EmailJS</a>.
+                  </li>
+                  <li>Accessibility testing with <a href="https://github.com/dequelabs/axe-core">axe-core</a>.</li>
+                  <li>
+                    <!-- TODO: I need to credit the photographers, or note that the portfolio photos are Diana's own work. -->Photos: TODO, I need to credit the photo sources.
+                  </li>
+                </ul>
+              </section>
+            </div>
+          </div>
+
+          <nav class="case-pager" aria-label="More projects">
+            <a class="pager-link" href="ogden-nature-center.html"
+              ><span class="pager-label"><i class="bi bi-arrow-left" aria-hidden="true"></i> Previous project</span
+              ><span class="pager-title">Ogden Nature Center Website Redesign</span></a
+            >
+            <a class="pager-link pager-next" href="wildcat-study-nooks.html"
+              ><span class="pager-label">Next project <i class="bi bi-arrow-right" aria-hidden="true"></i></span
+              ><span class="pager-title">Wildcat Study Nooks</span></a
+            >
+          </nav>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="row gy-3 align-items-center">
+          <div class="col-md-6">
+            <p class="mb-0">&copy; 2026 Paola Leyva. Designed and coded by me with Bootstrap 5 and Sass.</p>
+          </div>
+          <div class="col-md-6">
+            <ul class="footer-links list-unstyled mb-0">
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="/paola-leyva-resume.pdf">Résumé (PDF)</a></li>
+              <li><a href="https://github.com/paolaleyva">GitHub</a></li>
+              <!-- TODO: I need to add my LinkedIn URL. -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./javascripts/main.js"></script>
+  </body>
+</html>
