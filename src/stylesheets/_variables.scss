@@ -1,48 +1,79 @@
-// =====================================================================
-// Design tokens: Bootstrap overrides
-// TODO: These are placeholder values. I need to replace them with the
-// colors and fonts from my mockup's style guide. Every component in
-// main.scss reads from here, so changing a token restyles the whole site.
-// =====================================================================
+// Design tokens: mockup style guide → Bootstrap overrides
 
-// ----- Brand colors -----
-$ink: #1d2433; // text and dark surfaces
-$paper: #faf7f2; // page background (light mode)
-$accent: #0f6b6b; // primary: white text on it is 6.2:1
-$accent-dark-mode: #6fd3c8; // primary in dark mode: dark text on it
-$highlight: #e07a5f; // decorative only (not for text)
-$tint: #eef3f1; // tinted section background
-$muted: #5a6170; // secondary text: 6:1 on $paper
+// Fonts: Cormorant Garamond (headings), DM Sans (body), DM Mono (labels/buttons)
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap");
 
-// ----- Bootstrap theme -----
+// Palette
+$ink: #18192b; // text, dark sections
+$indigo: #2d52b8; // buttons, links
+$indigo-dark: #1f3a85; // hover
+$violet: #5c4b9b; // labels, accents
+$slate: #44455c; // secondary text
+$paper: #f5f4f0; // background
+$mist: #eceaf6; // tinted sections, tags
+$hairline: #d8d8e8; // borders
+$white: #ffffff;
+
+// Tints
+$indigo-100: #e3e9f8;
+$indigo-200: #b7c6ee;
+$indigo-300: #6f8ad6;
+$indigo-500: $indigo;
+$indigo-700: $indigo-dark;
+
+$violet-100: $mist;
+$violet-200: #c9c1e4;
+$violet-300: #8e80c2;
+$violet-500: $violet;
+$violet-700: #3f3270;
+
+// Semantic (used in main.scss)
+$accent: $indigo;
+$accent-dark-mode: $indigo-200;
+$highlight: $violet;
+$tint: $mist;
+$muted: $slate;
+
+// Bootstrap theme
 $primary: $accent;
+$secondary: $violet;
 $dark: $ink;
+$light: $paper;
 $body-bg: $paper;
 $body-color: $ink;
 $secondary-color: $muted;
+$border-color: $hairline;
 $link-color: $accent;
-$link-hover-color: darken($accent, 8%);
+$link-hover-color: $indigo-dark;
 
-$body-bg-dark: #121821;
+// Dark mode
+$body-bg-dark: #12131f;
 $body-color-dark: #e6e9ef;
 $primary-text-emphasis-dark: $accent-dark-mode;
 $link-color-dark: $accent-dark-mode;
-$link-hover-color-dark: lighten($accent-dark-mode, 10%);
+$link-hover-color-dark: lighten($accent-dark-mode, 8%);
 
-// ----- Typography -----
-$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-$headings-font-family: $font-family-sans-serif;
-$headings-font-weight: 700;
-$font-size-base: 1.0625rem;
-$line-height-base: 1.65;
+// Typography
+$font-family-sans-serif: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+$font-family-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+$font-family-monospace: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+$headings-font-family: $font-family-serif;
+$headings-font-weight: 400;
+$headings-line-height: 1.1;
+$font-size-base: 1.0625rem; // 17px
+$line-height-base: 1.7;
 $lead-font-weight: 400;
 
-// ----- Shape and components -----
+// Shape & components
 $border-radius: 0.5rem;
-$border-radius-lg: 1rem;
-$btn-padding-y: 0.6rem;
-$btn-padding-x: 1.25rem;
-$btn-font-weight: 600;
-$input-border-color: #7a8190; // 3:1 against white (WCAG 1.4.11)
-$focus-ring-color: rgba($accent, 0.5);
-$card-border-color: rgba($ink, 0.12);
+$border-radius-lg: 0.75rem;
+$btn-border-radius: 0.125rem;
+$btn-padding-y: 0.85rem;
+$btn-padding-x: 1.6rem;
+$btn-font-family: $font-family-monospace;
+$btn-font-weight: 500;
+$btn-font-size: 0.875rem; // 14px
+$input-border-color: #7a7b92; // 4.1:1 on white
+$input-focus-border-color: $accent;
+$focus-ring-color: rgba($accent, 0.45);
+$card-border-color: $hairline;
