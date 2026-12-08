@@ -4,14 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Contact | Paola Leyva</title>
-    <meta name="description" content="Contact Paola Leyva about web design, UX, and front-end development work." />
-    <script>
-      // Apply the saved or system color theme before the page paints (prevents a flash).
-      document.documentElement.setAttribute(
-        "data-bs-theme",
-        localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
-      )
-    </script>
+    <meta
+      name="description"
+      content="Contact Paola Leyva about internships, contract, part-time and full-time web development and UX opportunities."
+    />
     <link rel="stylesheet" href="./stylesheets/main.scss" />
   </head>
   <body>
@@ -19,11 +15,9 @@
     <header class="site-header">
       <nav class="navbar navbar-expand-lg" aria-label="Main">
         <div class="container">
-          <a class="navbar-brand" href="index.html"
-            ><span class="brand-mark" aria-hidden="true">PL</span> Paola Leyva</a
-          >
+          <a class="logo" href="index.html" aria-label="Paola Leyva, home">pl<span class="logo-dot">.</span></a>
           <button
-            class="navbar-toggler"
+            class="navbar-toggler menu-button"
             type="button"
             data-bs-toggle="collapse"
             data-bs-target="#main-nav"
@@ -31,29 +25,20 @@
             aria-expanded="false"
             aria-label="Menu"
           >
-            <span class="navbar-toggler-icon"></span>
+            <span class="icon icon-menu" aria-hidden="true"></span
+            ><span class="icon icon-close" aria-hidden="true"></span>
           </button>
           <div class="collapse navbar-collapse" id="main-nav">
-            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+            <ul class="navbar-nav ms-auto">
               <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-              <li class="nav-item"><a class="nav-link" href="portfolio.html">Work</a></li>
+              <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
               <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
               <li class="nav-item"><a class="nav-link active" aria-current="page" href="contact.html">Contact</a></li>
-              <li class="nav-item">
-                <a class="nav-link" href="/paola-leyva-resume.pdf"
+              <li class="nav-item nav-resume">
+                <a class="btn btn-resume" href="/paola-leyva-resume.pdf"
                   >Résumé <span class="visually-hidden">(PDF)</span
-                  ><i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i
+                  ><span class="icon icon-download" aria-hidden="true"></span
                 ></a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="https://github.com/paolaleyva" aria-label="GitHub"
-                  ><i class="bi bi-github" aria-hidden="true"></i><span class="d-lg-none"> GitHub</span></a
-                >
-              </li>
-              <li class="nav-item">
-                <button class="theme-toggle btn btn-sm" type="button" aria-pressed="false">
-                  <i class="bi bi-moon-stars" aria-hidden="true"></i> <span class="theme-toggle-label">Dark mode</span>
-                </button>
               </li>
             </ul>
           </div>
@@ -62,22 +47,54 @@
     </header>
 
     <main id="main">
-      <section class="page-hero">
+      <section class="section contact">
         <div class="container">
-          <p class="eyebrow">Contact</p>
-          <h1>Let’s work together</h1>
-          <p class="lead">
-            Have a project, a role, or a question about my work? Send me a message and I’ll get back to you.
-          </p>
-        </div>
-      </section>
-
-      <section class="section pt-0" aria-label="Contact options">
-        <div class="container">
-          <div class="row g-5">
+          <div class="row gx-5 gy-5">
+            <div class="col-lg-5">
+              <p class="eyebrow">Say hello</p>
+              <h1>Let’s <em class="accent">connect.</em></h1>
+              <p class="lead">
+                I’m always happy to chat about web development, accessibility best practices or potential
+                collaborations.
+              </p>
+              <p>
+                Currently open to internships, contract, part-time and full-time opportunities — especially
+                mission-driven and nonprofit work.
+              </p>
+              <ul class="contact-list">
+                <li>
+                  <span class="icon-circle"><span class="icon icon-mail" aria-hidden="true"></span></span>
+                  <div>
+                    <p class="eyebrow">Email</p>
+                    <a href="mailto:paolaleyva.slc@gmail.com">paolaleyva.slc@gmail.com</a>
+                  </div>
+                </li>
+                <li>
+                  <span class="icon-circle"><span class="icon icon-linkedin" aria-hidden="true"></span></span>
+                  <div>
+                    <p class="eyebrow">LinkedIn</p>
+                    <a href="https://www.linkedin.com/in/paolaleyva">linkedin.com/in/paolaleyva</a>
+                  </div>
+                </li>
+                <li>
+                  <span class="icon-circle"><span class="icon icon-github" aria-hidden="true"></span></span>
+                  <div>
+                    <p class="eyebrow">GitHub</p>
+                    <a href="https://github.com/paolaleyva">github.com/paolaleyva</a>
+                  </div>
+                </li>
+                <li>
+                  <span class="icon-circle"><span class="icon icon-map-pin" aria-hidden="true"></span></span>
+                  <div>
+                    <p class="eyebrow">Location</p>
+                    <p>Utah, USA</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
             <div class="col-lg-7">
               <form
-                class="contact-form needs-validation"
+                class="form-card needs-validation"
                 name="contact"
                 method="POST"
                 action="/thanks.html"
@@ -85,84 +102,75 @@
                 netlify-honeypot="bot-field"
                 novalidate
               >
+                <h2 class="form-title">Send me a message</h2>
+                <p class="form-note">All fields are required.</p>
                 <input type="hidden" name="form-name" value="contact" />
                 <p class="visually-hidden">
                   <label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
                 </p>
-                <p class="form-note">All fields are required.</p>
-                <div class="mb-3">
-                  <label class="form-label" for="name">Name</label>
-                  <input
-                    class="form-control"
-                    type="text"
-                    id="name"
-                    name="name"
-                    autocomplete="name"
-                    required
-                    aria-describedby="name-error"
-                  />
-                  <div class="invalid-feedback" id="name-error">Please enter your name.</div>
-                </div>
-                <div class="mb-3">
-                  <label class="form-label" for="email">Email</label>
-                  <input
-                    class="form-control"
-                    type="email"
-                    id="email"
-                    name="email"
-                    autocomplete="email"
-                    required
-                    aria-describedby="email-error"
-                  />
-                  <div class="invalid-feedback" id="email-error">
-                    Please enter an email address like name@example.com.
+                <div class="row g-3">
+                  <div class="col-sm-6">
+                    <label class="form-label" for="name">Name</label>
+                    <input
+                      class="form-control"
+                      type="text"
+                      id="name"
+                      name="name"
+                      autocomplete="name"
+                      placeholder="Your name"
+                      required
+                      aria-describedby="name-error"
+                    />
+                    <div class="invalid-feedback" id="name-error">Please enter your name.</div>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label" for="email">Email</label>
+                    <input
+                      class="form-control"
+                      type="email"
+                      id="email"
+                      name="email"
+                      autocomplete="email"
+                      placeholder="you@example.com"
+                      required
+                      aria-describedby="email-error"
+                    />
+                    <div class="invalid-feedback" id="email-error">
+                      Please enter an email address like name@example.com.
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="subject">Subject</label>
+                    <input
+                      class="form-control"
+                      type="text"
+                      id="subject"
+                      name="subject"
+                      placeholder="What’s this about?"
+                      required
+                      aria-describedby="subject-error"
+                    />
+                    <div class="invalid-feedback" id="subject-error">Please add a subject.</div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="message">Message</label>
+                    <textarea
+                      class="form-control"
+                      id="message"
+                      name="message"
+                      rows="5"
+                      placeholder="Tell me a little about your project or opportunity…"
+                      required
+                      aria-describedby="message-error"
+                    ></textarea>
+                    <div class="invalid-feedback" id="message-error">Please write a message.</div>
                   </div>
                 </div>
-                <div class="mb-3">
-                  <label class="form-label" for="reason">What is this about?</label>
-                  <select class="form-select" id="reason" name="reason" required aria-describedby="reason-error">
-                    <option value="">Choose one</option>
-                    <option>A job or internship</option>
-                    <option>A freelance project</option>
-                    <option>Feedback on my portfolio</option>
-                    <option>Something else</option>
-                  </select>
-                  <div class="invalid-feedback" id="reason-error">Please choose a topic.</div>
-                </div>
-                <div class="mb-4">
-                  <label class="form-label" for="message">Message</label>
-                  <textarea
-                    class="form-control"
-                    id="message"
-                    name="message"
-                    rows="6"
-                    required
-                    aria-describedby="message-error"
-                  ></textarea>
-                  <div class="invalid-feedback" id="message-error">Please write a message.</div>
-                </div>
-                <button class="btn btn-primary btn-lg" type="submit">Send message</button>
-                <p class="form-status mt-3" role="status"></p>
+                <button class="btn btn-primary mt-4" type="submit">
+                  Send message <span class="icon icon-arrow-right" aria-hidden="true"></span>
+                </button>
+                <p class="form-status" role="status"></p>
               </form>
-            </div>
-            <div class="col-lg-5">
-              <aside class="contact-card" aria-labelledby="elsewhere-heading">
-                <h2 id="elsewhere-heading" class="h4">Other ways to reach me</h2>
-                <ul class="contact-list">
-                  <!-- TODO: I need to add the email address I want public, e.g. <li><i class="bi bi-envelope" aria-hidden="true"></i> <a href="mailto:you@example.com">you@example.com</a></li> -->
-                  <!-- TODO: I need to add my LinkedIn, e.g. <li><i class="bi bi-linkedin" aria-hidden="true"></i> <a href="https://www.linkedin.com/in/...">LinkedIn</a></li> -->
-                  <li>
-                    <i class="bi bi-github" aria-hidden="true"></i>
-                    <a href="https://github.com/paolaleyva">github.com/paolaleyva</a>
-                  </li>
-                  <li>
-                    <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
-                    <a href="/paola-leyva-resume.pdf">Résumé (PDF)</a>
-                  </li>
-                  <li><i class="bi bi-geo-alt" aria-hidden="true"></i> Utah, open to remote work</li>
-                  <li><i class="bi bi-translate" aria-hidden="true"></i> English and Spanish</li>
-                </ul>
-              </aside>
             </div>
           </div>
         </div>
@@ -171,18 +179,47 @@
 
     <footer class="site-footer">
       <div class="container">
-        <div class="row gy-3 align-items-center">
-          <div class="col-md-6">
-            <p class="mb-0">&copy; 2026 Paola Leyva. Designed and coded by me with Bootstrap 5 and Sass.</p>
+        <div class="row gy-5">
+          <div class="col-lg-4">
+            <p class="logo logo-light mb-3">pl<span class="logo-dot">.</span></p>
+            <p class="footer-tagline">
+              Web developer &amp; UX designer building accessible, human-centered experiences.
+            </p>
           </div>
-          <div class="col-md-6">
-            <ul class="footer-links list-unstyled mb-0">
+          <div class="col-sm-6 col-lg-4">
+            <h2 class="footer-heading">Explore</h2>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="portfolio.html">Portfolio</a></li>
+              <li><a href="about.html">About</a></li>
               <li><a href="contact.html">Contact</a></li>
-              <li><a href="/paola-leyva-resume.pdf">Résumé (PDF)</a></li>
-              <li><a href="https://github.com/paolaleyva">GitHub</a></li>
-              <!-- TODO: I need to add my LinkedIn URL. -->
             </ul>
           </div>
+          <div class="col-sm-6 col-lg-4">
+            <h2 class="footer-heading">Connect</h2>
+            <p><a href="mailto:paolaleyva.slc@gmail.com">paolaleyva.slc@gmail.com</a></p>
+            <ul class="social-list">
+              <li>
+                <a class="social-link" href="https://github.com/paolaleyva" aria-label="GitHub"
+                  ><span class="icon icon-github" aria-hidden="true"></span
+                ></a>
+              </li>
+              <li>
+                <a class="social-link" href="https://www.linkedin.com/in/paolaleyva" aria-label="LinkedIn"
+                  ><span class="icon icon-linkedin" aria-hidden="true"></span
+                ></a>
+              </li>
+              <li>
+                <a class="social-link" href="mailto:paolaleyva.slc@gmail.com" aria-label="Email"
+                  ><span class="icon icon-mail" aria-hidden="true"></span
+                ></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 Paola Leyva — Designed &amp; built by me</p>
+          <p>Utah, USA</p>
         </div>
       </div>
     </footer>

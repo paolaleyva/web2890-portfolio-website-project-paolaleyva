@@ -3,18 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Paola Leyva | Web &amp; UX Designer and Front-End Developer</title>
+    <title>Paola Leyva | Web Developer &amp; UX Designer</title>
     <meta
       name="description"
-      content="Paola Leyva builds accessible, bilingual websites for nonprofits and small businesses. Web and UX designer and front-end developer."
+      content="Paola Leyva is a web developer and UX designer building accessible, human-centered digital experiences."
     />
-    <script>
-      // Apply the saved or system color theme before the page paints (prevents a flash).
-      document.documentElement.setAttribute(
-        "data-bs-theme",
-        localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
-      )
-    </script>
     <link rel="stylesheet" href="./stylesheets/main.scss" />
   </head>
   <body>
@@ -22,11 +15,9 @@
     <header class="site-header">
       <nav class="navbar navbar-expand-lg" aria-label="Main">
         <div class="container">
-          <a class="navbar-brand" href="index.html"
-            ><span class="brand-mark" aria-hidden="true">PL</span> Paola Leyva</a
-          >
+          <a class="logo" href="index.html" aria-label="Paola Leyva, home">pl<span class="logo-dot">.</span></a>
           <button
-            class="navbar-toggler"
+            class="navbar-toggler menu-button"
             type="button"
             data-bs-toggle="collapse"
             data-bs-target="#main-nav"
@@ -34,29 +25,20 @@
             aria-expanded="false"
             aria-label="Menu"
           >
-            <span class="navbar-toggler-icon"></span>
+            <span class="icon icon-menu" aria-hidden="true"></span
+            ><span class="icon icon-close" aria-hidden="true"></span>
           </button>
           <div class="collapse navbar-collapse" id="main-nav">
-            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+            <ul class="navbar-nav ms-auto">
               <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Home</a></li>
-              <li class="nav-item"><a class="nav-link" href="portfolio.html">Work</a></li>
+              <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
               <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
               <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-              <li class="nav-item">
-                <a class="nav-link" href="/paola-leyva-resume.pdf"
+              <li class="nav-item nav-resume">
+                <a class="btn btn-resume" href="/paola-leyva-resume.pdf"
                   >Résumé <span class="visually-hidden">(PDF)</span
-                  ><i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i
+                  ><span class="icon icon-download" aria-hidden="true"></span
                 ></a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="https://github.com/paolaleyva" aria-label="GitHub"
-                  ><i class="bi bi-github" aria-hidden="true"></i><span class="d-lg-none"> GitHub</span></a
-                >
-              </li>
-              <li class="nav-item">
-                <button class="theme-toggle btn btn-sm" type="button" aria-pressed="false">
-                  <i class="bi bi-moon-stars" aria-hidden="true"></i> <span class="theme-toggle-label">Dark mode</span>
-                </button>
               </li>
             </ul>
           </div>
@@ -69,158 +51,220 @@
         <div class="container">
           <div class="row align-items-center gy-5">
             <div class="col-lg-7">
-              <p class="eyebrow">Web &amp; UX Designer · Front-End Developer</p>
-              <h1 class="hero-title">I build accessible, bilingual websites for nonprofits and small businesses.</h1>
+              <p class="eyebrow">Hello, I’m</p>
+              <h1>Paola <em class="accent">Leyva.</em></h1>
               <p class="lead">
-                I’m Paola Leyva. I start with research, design in Figma, and code it myself, testing for accessibility
-                from the first page to the last.
+                Web developer &amp; UX designer building accessible, human-centered digital experiences.
               </p>
-              <div class="hero-actions">
-                <a class="btn btn-primary btn-lg" href="portfolio.html">View my work</a>
-                <a class="btn btn-outline-primary btn-lg" href="/paola-leyva-resume.pdf"
-                  >Résumé <span class="visually-hidden">(PDF)</span
-                  ><i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i
+              <p class="hero-text">
+                I’m a Web &amp; User Experience student at Weber State University (Full-Stack Development emphasis) and
+                a former Digital Accessibility Coordinator who believes the web should work for everyone.
+              </p>
+              <div class="btn-row">
+                <a class="btn btn-primary" href="portfolio.html"
+                  >View my work <span class="icon icon-arrow-right" aria-hidden="true"></span
+                ></a>
+                <a class="btn btn-outline-dark" href="contact.html"
+                  >Get in touch <span class="icon icon-arrow-right" aria-hidden="true"></span
                 ></a>
               </div>
+              <p class="meta-line">
+                <span class="icon icon-map-pin" aria-hidden="true"></span> Based in Utah · Open to opportunities
+              </p>
             </div>
             <div class="col-lg-5">
-              <!-- TODO: I need to swap this placeholder for my photo: <img class="hero-photo" src="images/paola-leyva.jpg" alt="Paola Leyva smiling ..." width="600" height="720"> -->
-              <div class="hero-photo hero-photo-placeholder" role="img" aria-label="Photo of Paola Leyva (coming soon)">
-                <span aria-hidden="true">PL</span>
+              <div class="headshot headshot-arch">
+                <img
+                  src="images/paola-leyva.jpg"
+                  alt="Paola Leyva smiling, with long dark hair and a black top, in front of a dark gray background."
+                  width="840"
+                  height="1260"
+                />
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="section" aria-labelledby="featured-heading">
+      <section class="snapshot" aria-label="At a glance">
         <div class="container">
-          <div class="section-head d-flex flex-wrap justify-content-between align-items-end gap-3">
-            <div>
-              <p class="eyebrow">Selected work</p>
-              <h2 id="featured-heading">Featured projects</h2>
-            </div>
-            <a class="link-arrow" href="portfolio.html"
-              >See all projects <i class="bi bi-arrow-right" aria-hidden="true"></i
-            ></a>
-          </div>
           <div class="row g-4">
-            <div class="col-md-6 col-lg-4">
-              <article class="project-card card h-100" data-category="dev a11y">
-                <div class="project-thumb thumb-ogden-nature-center" aria-hidden="true">
-                  <!-- TODO: I need to swap this icon for a screenshot: <img src="images/ogden-nature-center-thumb.jpg" alt="" width="800" height="500"> -->
-                  <i class="bi bi-tree"></i>
-                </div>
-                <div class="card-body">
-                  <p class="project-meta">WEB 2890 · Fall 2026</p>
-                  <h3 class="h4 card-title">
-                    <a class="stretched-link" href="ogden-nature-center.html">Ogden Nature Center Website Redesign</a>
-                  </h3>
-                  <p class="card-text">A five-page, accessible redesign for Utah’s first nature center.</p>
-                  <ul class="tag-list" aria-label="Skills">
-                    <li>Bootstrap 5</li>
-                    <li>Sass</li>
-                    <li>Figma</li>
-                    <li>WCAG 2.1 AA</li>
-                    <li>Netlify</li>
-                  </ul>
-                </div>
-              </article>
+            <div class="col-md-4">
+              <div class="snapshot-item">
+                <h2 class="eyebrow">Currently</h2>
+                <p>Web &amp; UX student at Weber State University</p>
+              </div>
             </div>
-            <div class="col-md-6 col-lg-4">
-              <article class="project-card card h-100" data-category="dev a11y">
-                <div class="project-thumb thumb-makeup-by-diana" aria-hidden="true">
-                  <!-- TODO: I need to swap this icon for a screenshot: <img src="images/makeup-by-diana-thumb.jpg" alt="" width="800" height="500"> -->
-                  <i class="bi bi-calendar-heart"></i>
-                </div>
-                <div class="card-body">
-                  <p class="project-meta">WEB 3350 · Summer 2026</p>
-                  <h3 class="h4 card-title">
-                    <a class="stretched-link" href="makeup-by-diana.html">Makeup by Diana Leyva</a>
-                  </h3>
-                  <p class="card-text">A bilingual React booking site with live scheduling that never double-books.</p>
-                  <ul class="tag-list" aria-label="Skills">
-                    <li>React</li>
-                    <li>Firebase</li>
-                    <li>EmailJS</li>
-                    <li>Bilingual</li>
-                    <li>WCAG 2.1 AA</li>
-                  </ul>
-                </div>
-              </article>
+            <div class="col-md-4">
+              <div class="snapshot-item">
+                <h2 class="eyebrow">Focus</h2>
+                <p>Front-end development, digital accessibility &amp; UX research</p>
+              </div>
             </div>
-            <div class="col-md-6 col-lg-4">
-              <article class="project-card card h-100" data-category="ux">
-                <div class="project-thumb thumb-wildcat-study-nooks" aria-hidden="true">
-                  <!-- TODO: I need to swap this icon for a screenshot: <img src="images/wildcat-study-nooks-thumb.jpg" alt="" width="800" height="500"> -->
-                  <i class="bi bi-geo-alt"></i>
-                </div>
-                <div class="card-body">
-                  <p class="project-meta">WEB 2500 · Fall 2026</p>
-                  <h3 class="h4 card-title">
-                    <a class="stretched-link" href="wildcat-study-nooks.html">Wildcat Study Nooks</a>
-                  </h3>
-                  <p class="card-text">
-                    A mobile-first concept that helps Weber State commuters find a study spot that fits their bus
-                    schedule.
-                  </p>
-                  <ul class="tag-list" aria-label="Skills">
-                    <li>UX Research</li>
-                    <li>Personas</li>
-                    <li>Information Architecture</li>
-                    <li>Figma</li>
-                    <li>Usability Testing</li>
-                  </ul>
-                </div>
-              </article>
+            <div class="col-md-4">
+              <div class="snapshot-item">
+                <h2 class="eyebrow">Presented at</h2>
+                <p>Yale &amp; Stanford undergraduate research conferences, 2026</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="section section-tint" aria-labelledby="services-heading">
+      <section class="section section-white" aria-labelledby="work-heading">
         <div class="container">
           <div class="section-head">
-            <p class="eyebrow">What I do</p>
-            <h2 id="services-heading">From research to a site that works for everyone</h2>
+            <div>
+              <p class="eyebrow">Selected work</p>
+              <h2 id="work-heading">Things I’ve <em class="accent">built</em></h2>
+            </div>
+            <a class="text-link" href="portfolio.html"
+              >All projects <span class="icon icon-arrow-right" aria-hidden="true"></span
+            ></a>
+          </div>
+          <div class="row gx-5 gy-5">
+            <div class="col-md-6">
+              <article class="project-card">
+                <div class="browser-frame">
+                  <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="browser-screen">
+                    <!-- TODO: I need to swap this placeholder for a screenshot: <img src="images/ogden-nature-center-thumb.jpg" alt="..." width="1200" height="750"> -->
+                    <div class="browser-placeholder thumb-ogden-nature-center">
+                      <i class="bi bi-tree" aria-hidden="true"></i>
+                    </div>
+                  </div>
+                </div>
+                <p class="card-eyebrow">01 — Client website redesign</p>
+                <h3 class="card-title"><a href="ogden-nature-center.html">Ogden Nature Center Website Redesign</a></h3>
+                <p class="card-text">A five-page, accessible redesign for Utah’s first nature center.</p>
+                <ul class="tag-list" aria-label="Skills">
+                  <li>Bootstrap 5</li>
+                  <li>Sass</li>
+                  <li>Figma</li>
+                  <li>WCAG 2.1 AA</li>
+                  <li>Netlify</li>
+                </ul>
+                <a class="text-link" href="ogden-nature-center.html"
+                  >View project<span class="visually-hidden"> : Ogden Nature Center Website Redesign</span>
+                  <span class="icon icon-arrow-right" aria-hidden="true"></span
+                ></a>
+              </article>
+            </div>
+            <div class="col-md-6">
+              <article class="project-card">
+                <div class="browser-frame">
+                  <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="browser-screen">
+                    <img
+                      src="images/claro-thumb.jpg"
+                      alt="Claro’s sign-in screen: a small card that says “Claro, your gentle brain manager” with a Continue with Google button."
+                      width="1200"
+                      height="750"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+                <p class="card-eyebrow">04 — Productivity web app</p>
+                <h3 class="card-title"><a href="claro.html">Claro</a></h3>
+                <p class="card-text">
+                  A calm “brain manager” in vanilla JavaScript: tasks, notes, and your Google Calendar on one screen.
+                </p>
+                <ul class="tag-list" aria-label="Skills">
+                  <li>JavaScript</li>
+                  <li>OOP</li>
+                  <li>Google Calendar API</li>
+                  <li>OAuth 2.0</li>
+                  <li>WCAG 2.2 AA</li>
+                </ul>
+                <a class="text-link" href="claro.html"
+                  >View project<span class="visually-hidden"> : Claro</span>
+                  <span class="icon icon-arrow-right" aria-hidden="true"></span
+                ></a>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="skills-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">What I bring</p>
+              <h2 id="skills-heading">Skills &amp; <em class="accent">strengths</em></h2>
+            </div>
           </div>
           <div class="row g-4">
-            <div class="col-md-4">
-              <div class="service">
-                <i class="bi bi-people service-icon" aria-hidden="true"></i>
-                <h3 class="h4">UX research &amp; design</h3>
-                <p>User interviews, personas, sitemaps, wireframes, and Figma prototypes tested with real users.</p>
+            <div class="col-sm-6 col-lg-3">
+              <div class="info-card">
+                <span class="icon-circle"><span class="icon icon-code" aria-hidden="true"></span></span>
+                <h3 class="info-card-title">Front-End</h3>
+                <ul class="info-card-list">
+                  <li>HTML5, CSS3 &amp; Sass</li>
+                  <li>JavaScript (ES6+)</li>
+                  <li>React &amp; React Router</li>
+                  <li>Bootstrap 5, mobile-first layout</li>
+                </ul>
               </div>
             </div>
-            <div class="col-md-4">
-              <div class="service">
-                <i class="bi bi-code-slash service-icon" aria-hidden="true"></i>
-                <h3 class="h4">Front-end development</h3>
-                <p>Responsive sites in HTML, Sass, and JavaScript, and full apps in React with live data.</p>
+            <div class="col-sm-6 col-lg-3">
+              <div class="info-card">
+                <span class="icon-circle"><span class="icon icon-access" aria-hidden="true"></span></span>
+                <h3 class="info-card-title">Accessibility</h3>
+                <ul class="info-card-list">
+                  <li>WCAG 2.1 / 2.2 AA &amp; Section 508</li>
+                  <li>PDF/UA remediation in Acrobat</li>
+                  <li>PAC &amp; NVDA screen reader testing</li>
+                  <li>Faculty accessibility training</li>
+                </ul>
               </div>
             </div>
-            <div class="col-md-4">
-              <div class="service">
-                <i class="bi bi-universal-access-circle service-icon" aria-hidden="true"></i>
-                <h3 class="h4">Accessibility</h3>
-                <p>
-                  WCAG 2.1 and 2.2 AA audits with axe-core and keyboard testing, with fixes I can show before and after.
-                </p>
+            <div class="col-sm-6 col-lg-3">
+              <div class="info-card">
+                <span class="icon-circle"><span class="icon icon-layout" aria-hidden="true"></span></span>
+                <h3 class="info-card-title">UX &amp; Design</h3>
+                <ul class="info-card-list">
+                  <li>Figma prototyping</li>
+                  <li>User interviews &amp; personas</li>
+                  <li>User flows &amp; wireframes</li>
+                  <li>Inclusive design principles</li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <div class="info-card">
+                <span class="icon-circle"><span class="icon icon-wrench" aria-hidden="true"></span></span>
+                <h3 class="info-card-title">Tools &amp; Workflow</h3>
+                <ul class="info-card-list">
+                  <li>Git &amp; GitHub</li>
+                  <li>Vite &amp; Netlify</li>
+                  <li>Firebase &amp; EmailJS</li>
+                  <li>Power Automate &amp; SharePoint</li>
+                </ul>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="section" aria-labelledby="cta-heading">
+      <section class="section section-mist text-center" aria-labelledby="cta-heading">
         <div class="container">
           <div class="cta">
-            <h2 id="cta-heading">Have a project or a role in mind?</h2>
-            <p>
-              I’m looking for opportunities in web design and front-end development, especially with nonprofits and
-              community organizations.
+            <p class="eyebrow">What’s next</p>
+            <h2 id="cta-heading">Let’s build something <em class="accent">inclusive</em> together.</h2>
+            <p class="cta-text">
+              I’m open to internships, contract, part-time and full-time roles — especially work that makes the web
+              easier for everyone to use.
             </p>
-            <a class="btn btn-primary btn-lg" href="contact.html">Get in touch</a>
+            <div class="btn-row justify-content-center">
+              <a class="btn btn-primary" href="contact.html"
+                >Say hello <span class="icon icon-arrow-right" aria-hidden="true"></span
+              ></a>
+              <a class="btn btn-outline-dark" href="/paola-leyva-resume.pdf"
+                >Download résumé <span class="visually-hidden">(PDF)</span
+                ><span class="icon icon-download" aria-hidden="true"></span
+              ></a>
+            </div>
           </div>
         </div>
       </section>
@@ -228,18 +272,47 @@
 
     <footer class="site-footer">
       <div class="container">
-        <div class="row gy-3 align-items-center">
-          <div class="col-md-6">
-            <p class="mb-0">&copy; 2026 Paola Leyva. Designed and coded by me with Bootstrap 5 and Sass.</p>
+        <div class="row gy-5">
+          <div class="col-lg-4">
+            <p class="logo logo-light mb-3">pl<span class="logo-dot">.</span></p>
+            <p class="footer-tagline">
+              Web developer &amp; UX designer building accessible, human-centered experiences.
+            </p>
           </div>
-          <div class="col-md-6">
-            <ul class="footer-links list-unstyled mb-0">
+          <div class="col-sm-6 col-lg-4">
+            <h2 class="footer-heading">Explore</h2>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="portfolio.html">Portfolio</a></li>
+              <li><a href="about.html">About</a></li>
               <li><a href="contact.html">Contact</a></li>
-              <li><a href="/paola-leyva-resume.pdf">Résumé (PDF)</a></li>
-              <li><a href="https://github.com/paolaleyva">GitHub</a></li>
-              <!-- TODO: I need to add my LinkedIn URL. -->
             </ul>
           </div>
+          <div class="col-sm-6 col-lg-4">
+            <h2 class="footer-heading">Connect</h2>
+            <p><a href="mailto:paolaleyva.slc@gmail.com">paolaleyva.slc@gmail.com</a></p>
+            <ul class="social-list">
+              <li>
+                <a class="social-link" href="https://github.com/paolaleyva" aria-label="GitHub"
+                  ><span class="icon icon-github" aria-hidden="true"></span
+                ></a>
+              </li>
+              <li>
+                <a class="social-link" href="https://www.linkedin.com/in/paolaleyva" aria-label="LinkedIn"
+                  ><span class="icon icon-linkedin" aria-hidden="true"></span
+                ></a>
+              </li>
+              <li>
+                <a class="social-link" href="mailto:paolaleyva.slc@gmail.com" aria-label="Email"
+                  ><span class="icon icon-mail" aria-hidden="true"></span
+                ></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 Paola Leyva — Designed &amp; built by me</p>
+          <p>Utah, USA</p>
         </div>
       </div>
     </footer>

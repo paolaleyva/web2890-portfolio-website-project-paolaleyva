@@ -6,15 +6,8 @@
     <title>About | Paola Leyva</title>
     <meta
       name="description"
-      content="About Paola Leyva, a Web and User Experience student who designs and builds accessible, bilingual websites."
+      content="About Paola Leyva: web developer, accessibility advocate and undergraduate researcher based in Utah."
     />
-    <script>
-      // Apply the saved or system color theme before the page paints (prevents a flash).
-      document.documentElement.setAttribute(
-        "data-bs-theme",
-        localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
-      )
-    </script>
     <link rel="stylesheet" href="./stylesheets/main.scss" />
   </head>
   <body>
@@ -22,11 +15,9 @@
     <header class="site-header">
       <nav class="navbar navbar-expand-lg" aria-label="Main">
         <div class="container">
-          <a class="navbar-brand" href="index.html"
-            ><span class="brand-mark" aria-hidden="true">PL</span> Paola Leyva</a
-          >
+          <a class="logo" href="index.html" aria-label="Paola Leyva, home">pl<span class="logo-dot">.</span></a>
           <button
-            class="navbar-toggler"
+            class="navbar-toggler menu-button"
             type="button"
             data-bs-toggle="collapse"
             data-bs-target="#main-nav"
@@ -34,29 +25,20 @@
             aria-expanded="false"
             aria-label="Menu"
           >
-            <span class="navbar-toggler-icon"></span>
+            <span class="icon icon-menu" aria-hidden="true"></span
+            ><span class="icon icon-close" aria-hidden="true"></span>
           </button>
           <div class="collapse navbar-collapse" id="main-nav">
-            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+            <ul class="navbar-nav ms-auto">
               <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-              <li class="nav-item"><a class="nav-link" href="portfolio.html">Work</a></li>
+              <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
               <li class="nav-item"><a class="nav-link active" aria-current="page" href="about.html">About</a></li>
               <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-              <li class="nav-item">
-                <a class="nav-link" href="/paola-leyva-resume.pdf"
+              <li class="nav-item nav-resume">
+                <a class="btn btn-resume" href="/paola-leyva-resume.pdf"
                   >Résumé <span class="visually-hidden">(PDF)</span
-                  ><i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i
+                  ><span class="icon icon-download" aria-hidden="true"></span
                 ></a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="https://github.com/paolaleyva" aria-label="GitHub"
-                  ><i class="bi bi-github" aria-hidden="true"></i><span class="d-lg-none"> GitHub</span></a
-                >
-              </li>
-              <li class="nav-item">
-                <button class="theme-toggle btn btn-sm" type="button" aria-pressed="false">
-                  <i class="bi bi-moon-stars" aria-hidden="true"></i> <span class="theme-toggle-label">Dark mode</span>
-                </button>
               </li>
             </ul>
           </div>
@@ -65,159 +47,297 @@
     </header>
 
     <main id="main">
-      <section class="page-hero">
+      <section class="hero">
         <div class="container">
-          <div class="row align-items-center gy-5">
+          <div class="row gy-5">
             <div class="col-lg-7">
               <p class="eyebrow">About me</p>
-              <h1>Hi, I’m Paola.</h1>
-              <!-- TODO: This bio is a draft pulled from my project write-ups. I need to rewrite it in my own voice. -->
-              <p class="lead">
-                I’m a Web and User Experience student at Weber State University who designs and builds websites that
-                work for everyone, in more than one language.
+              <h1>A little <em class="accent">about</em> Paola.</h1>
+              <p class="lead">Web developer, accessibility advocate and undergraduate researcher based in Utah.</p>
+              <p>
+                Hi! I’m Paola. I got into tech at 12, customizing web pages just to see what I could change — and I’ve
+                been hooked on making the web better ever since. Today I’m studying Web &amp; User Experience with a
+                Full-Stack Development emphasis at Weber State University.
               </p>
               <p>
-                I came to Weber State from Salt Lake Community College, where I took my first web design and usability
-                course. Since then I’ve done user research for students like me, built a bilingual React booking site
-                for my sister’s makeup business, and redesigned the website for the Ogden Nature Center.
+                As a Digital Accessibility Coordinator at Salt Lake Community College, I remediated documents and web
+                content to WCAG and PDF/UA standards and trained faculty on accessible practices. That work shapes
+                everything I build: navigating a website or reading a document should be accessible to everyone.
               </p>
               <p>
-                Accessibility isn’t a final checklist for me. I test every project with axe-core and a keyboard as I
-                build it, and I go back to old projects to fix what I missed. I’m bilingual in English and Spanish, and
-                I want Spanish-speaking visitors to get the full experience, not an afterthought.
+                I’m most excited by work at the intersection of inclusive technology and underserved communities —
+                projects where good design makes a real difference in people’s lives.
               </p>
-              <p>My goal is to build inclusive websites for nonprofits and small businesses.</p>
-              <a class="btn btn-primary btn-lg mt-2" href="/paola-leyva-resume.pdf"
-                >Download my résumé <span class="visually-hidden">(PDF)</span></a
-              >
+              <a class="btn btn-primary mt-3" href="/paola-leyva-resume.pdf"
+                >Download résumé (PDF) <span class="icon icon-arrow-right" aria-hidden="true"></span
+              ></a>
             </div>
             <div class="col-lg-5">
-              <!-- TODO: I need to swap this placeholder for my photo: <img class="hero-photo" src="images/paola-leyva-about.jpg" alt="..." width="600" height="720"> -->
-              <div class="hero-photo hero-photo-placeholder" role="img" aria-label="Photo of Paola Leyva (coming soon)">
-                <span aria-hidden="true">PL</span>
+              <div class="headshot headshot-rounded">
+                <img
+                  src="images/paola-leyva.jpg"
+                  alt="Paola Leyva smiling, with long dark hair and a black top, in front of a dark gray background."
+                  width="840"
+                  height="1260"
+                />
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="section section-tint" aria-labelledby="values-heading">
+      <section class="section section-ink" aria-labelledby="research-heading">
         <div class="container">
-          <div class="section-head">
-            <p class="eyebrow">How I work</p>
-            <h2 id="values-heading">What I bring to a project</h2>
-          </div>
-          <div class="row g-4">
-            <div class="col-md-4">
-              <div class="service">
-                <h3 class="h4">Research before pixels</h3>
-                <p>
-                  On Wildcat Study Nooks, interviews showed that bus and train times shape a commuter’s whole day, so
-                  “Near My Stop” became its own section of the app.
-                </p>
-              </div>
-            </div>
-            <div class="col-md-4">
-              <div class="service">
-                <h3 class="h4">Accessible from the start</h3>
-                <p>
-                  My client site for the Ogden Nature Center reports 0 accessibility violations on every page, and I
-                  fixed 18 issues in two older apps after they were graded.
-                </p>
-              </div>
-            </div>
-            <div class="col-md-4">
-              <div class="service">
-                <h3 class="h4">Built around real people</h3>
-                <p>
-                  For Makeup by Diana, I mapped my client’s actual workflow first, which split one booking form into two
-                  paths that match how she works.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" aria-labelledby="skills-heading">
-        <div class="container">
-          <div class="section-head">
-            <p class="eyebrow">Toolkit</p>
-            <h2 id="skills-heading">Skills &amp; tools</h2>
-          </div>
-          <div class="row g-4">
-            <div class="col-md-4">
-              <h3 class="h5">Design &amp; UX</h3>
-              <ul class="skill-list">
-                <li>User interviews and affinity diagrams</li>
-                <li>Personas and How Might We statements</li>
-                <li>Information architecture and sitemaps</li>
-                <li>User flows and wireframes</li>
-                <li>Style guides and prototypes in Figma</li>
-                <li>Usability testing</li>
-              </ul>
-            </div>
-            <div class="col-md-4">
-              <h3 class="h5">Development</h3>
-              <ul class="skill-list">
-                <li>Semantic HTML and modern CSS</li>
-                <li>Sass, Bootstrap 5, and Tailwind CSS</li>
-                <li>JavaScript (ES6+, object-oriented)</li>
-                <li>React, React Router, and Context API</li>
-                <li>Firebase, REST APIs, and OAuth 2.0</li>
-                <li>Vite, Git, GitHub, and Netlify</li>
-              </ul>
-            </div>
-            <div class="col-md-4">
-              <h3 class="h5">Accessibility</h3>
-              <ul class="skill-list">
-                <li>WCAG 2.1 and 2.2 AA</li>
-                <li>Automated audits with axe-core</li>
-                <li>Keyboard and focus testing</li>
-                <li>Color contrast and design tokens</li>
-                <li>Bilingual content and <code>lang</code> markup</li>
-                <li>Reduced-motion support</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section-tint" aria-labelledby="education-heading">
-        <div class="container">
-          <div class="section-head">
-            <p class="eyebrow">Education</p>
-            <h2 id="education-heading">Where I’m learning</h2>
-          </div>
-          <!-- TODO: I need to add my degree name and expected graduation date. -->
-          <ul class="timeline">
-            <li>
-              <h3 class="h5">Weber State University</h3>
-              <p>Web and User Experience</p>
-            </li>
-            <li>
-              <h3 class="h5">Salt Lake Community College</h3>
-              <p>Web Design and Usability (transferred to Weber State)</p>
-            </li>
+          <p class="eyebrow">Undergraduate research</p>
+          <h2 id="research-heading" class="research-title">Structural Factors of Food Insecurity in Utah</h2>
+          <p class="research-text">
+            With my research partner, I study why so many working Utahns still struggle to access food assistance —
+            looking at work-first policy, benefit cliffs and eligibility rules through a systems-thinking lens.
+          </p>
+          <ul class="research-list">
+            <li><span class="eyebrow">Feb 2026</span> Yale Undergraduate Research Conference</li>
+            <li><span class="eyebrow">Apr 2026</span> Stanford Undergraduate Research Conference</li>
           </ul>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="path-heading">
+        <div class="container">
+          <div class="row gy-5">
+            <div class="col-lg-4">
+              <p class="eyebrow">My path</p>
+              <h2 id="path-heading">How I got <em class="accent">here</em></h2>
+            </div>
+            <div class="col-lg-8">
+              <ol class="timeline">
+                <li>
+                  <p class="eyebrow">Age 12</p>
+                  <h3>Fell for the web</h3>
+                  <p>Started customizing web pages and teaching myself HTML &amp; CSS by trial and error.</p>
+                </li>
+                <li>
+                  <p class="eyebrow">Salt Lake Community College</p>
+                  <h3>Library &amp; ePortfolio lab</h3>
+                  <p>
+                    Helped patrons and students, moved collections from Dewey to Library of Congress, and coached
+                    students building their ePortfolios.
+                  </p>
+                </li>
+                <li>
+                  <p class="eyebrow">Oct 2025 – Jun 2026</p>
+                  <h3>Digital Accessibility Coordinator, SLCC</h3>
+                  <p>
+                    WCAG / Section 508 audits, PDF and web remediation, and Title II accessibility training for faculty.
+                  </p>
+                </li>
+                <li>
+                  <p class="eyebrow">Nov 2025</p>
+                  <h3>Switched to Web &amp; UX at Weber State</h3>
+                  <p>
+                    Moved from software engineering into a B.S. in Web &amp; User Experience with a Full-Stack
+                    Development emphasis.
+                  </p>
+                </li>
+                <li>
+                  <p class="eyebrow">2026</p>
+                  <h3>Presented research at Yale &amp; Stanford</h3>
+                  <p>Shared my food-insecurity research at two national undergraduate research conferences.</p>
+                </li>
+                <li>
+                  <p class="eyebrow">Jul 2026 – Now</p>
+                  <h3>Registration &amp; Reception Specialist</h3>
+                  <p>Helping students with enrollment, registration and transcripts at the Office of the Registrar.</p>
+                </li>
+                <li>
+                  <p class="eyebrow">Spring 2028</p>
+                  <h3>B.S., Web &amp; User Experience</h3>
+                  <p>Expected graduation from Weber State University.</p>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-white" aria-labelledby="skills-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Skills</p>
+              <h2 id="skills-heading">What I <em class="accent">work</em> with</h2>
+            </div>
+          </div>
+          <div class="row g-4">
+            <div class="col-sm-6 col-lg-3">
+              <div class="info-card">
+                <span class="icon-circle"><span class="icon icon-code" aria-hidden="true"></span></span>
+                <h3 class="info-card-title">Front-End</h3>
+                <ul class="info-card-list">
+                  <li>HTML5, CSS3 &amp; Sass</li>
+                  <li>JavaScript (ES6+)</li>
+                  <li>React &amp; React Router</li>
+                  <li>Bootstrap 5, mobile-first layout</li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <div class="info-card">
+                <span class="icon-circle"><span class="icon icon-access" aria-hidden="true"></span></span>
+                <h3 class="info-card-title">Accessibility</h3>
+                <ul class="info-card-list">
+                  <li>WCAG 2.1 / 2.2 AA &amp; Section 508</li>
+                  <li>PDF/UA remediation in Acrobat</li>
+                  <li>PAC &amp; NVDA screen reader testing</li>
+                  <li>Faculty accessibility training</li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <div class="info-card">
+                <span class="icon-circle"><span class="icon icon-layout" aria-hidden="true"></span></span>
+                <h3 class="info-card-title">UX &amp; Design</h3>
+                <ul class="info-card-list">
+                  <li>Figma prototyping</li>
+                  <li>User interviews &amp; personas</li>
+                  <li>User flows &amp; wireframes</li>
+                  <li>Inclusive design principles</li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <div class="info-card">
+                <span class="icon-circle"><span class="icon icon-wrench" aria-hidden="true"></span></span>
+                <h3 class="info-card-title">Tools &amp; Workflow</h3>
+                <ul class="info-card-list">
+                  <li>Git &amp; GitHub</li>
+                  <li>Vite &amp; Netlify</li>
+                  <li>Firebase &amp; EmailJS</li>
+                  <li>Power Automate &amp; SharePoint</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="process-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Process</p>
+              <h2 id="process-heading">How I <em class="accent">work</em></h2>
+            </div>
+          </div>
+          <ol class="process row g-4">
+            <li class="col-sm-6 col-lg-3">
+              <p class="process-num">01</p>
+              <h3>Listen</h3>
+              <p>Start with people: user interviews, personas and the 5W1H to understand the real problem.</p>
+            </li>
+            <li class="col-sm-6 col-lg-3">
+              <p class="process-num">02</p>
+              <h3>Sketch</h3>
+              <p>Map user flows and wireframes, then move into high-fidelity mockups in Figma.</p>
+            </li>
+            <li class="col-sm-6 col-lg-3">
+              <p class="process-num">03</p>
+              <h3>Build</h3>
+              <p>Write semantic, responsive, mobile-first code in HTML, CSS, JavaScript and React.</p>
+            </li>
+            <li class="col-sm-6 col-lg-3">
+              <p class="process-num">04</p>
+              <h3>Test</h3>
+              <p>Audit against WCAG 2.2 AA, check contrast, and test with a keyboard and the NVDA screen reader.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section section-mist" aria-labelledby="offline-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Beyond the screen</p>
+              <h2 id="offline-heading">When I’m <em class="accent">offline</em></h2>
+            </div>
+          </div>
+          <div class="row g-4">
+            <div class="col-sm-6 col-lg-3">
+              <div class="info-card">
+                <span class="icon icon-mountain" aria-hidden="true"></span>
+                <h3 class="info-card-title">Hiking &amp; biking</h3>
+                <p>Exploring Utah’s trails whenever I can get outside.</p>
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <div class="info-card">
+                <span class="icon icon-gamepad" aria-hidden="true"></span>
+                <h3 class="info-card-title">Co-op gaming</h3>
+                <p>It Takes Two and Split Fiction are favorites — teamwork makes everything better.</p>
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <div class="info-card">
+                <span class="icon icon-cards" aria-hidden="true"></span>
+                <h3 class="info-card-title">One Piece TCG</h3>
+                <p>Building (and rebuilding) my Nico Robin deck.</p>
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <div class="info-card">
+                <span class="icon icon-heart" aria-hidden="true"></span>
+                <h3 class="info-card-title">Family</h3>
+                <p>Building websites for my siblings’ businesses and spending time together.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="container">
-        <div class="row gy-3 align-items-center">
-          <div class="col-md-6">
-            <p class="mb-0">&copy; 2026 Paola Leyva. Designed and coded by me with Bootstrap 5 and Sass.</p>
+        <div class="row gy-5">
+          <div class="col-lg-4">
+            <p class="logo logo-light mb-3">pl<span class="logo-dot">.</span></p>
+            <p class="footer-tagline">
+              Web developer &amp; UX designer building accessible, human-centered experiences.
+            </p>
           </div>
-          <div class="col-md-6">
-            <ul class="footer-links list-unstyled mb-0">
+          <div class="col-sm-6 col-lg-4">
+            <h2 class="footer-heading">Explore</h2>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="portfolio.html">Portfolio</a></li>
+              <li><a href="about.html">About</a></li>
               <li><a href="contact.html">Contact</a></li>
-              <li><a href="/paola-leyva-resume.pdf">Résumé (PDF)</a></li>
-              <li><a href="https://github.com/paolaleyva">GitHub</a></li>
-              <!-- TODO: I need to add my LinkedIn URL. -->
             </ul>
           </div>
+          <div class="col-sm-6 col-lg-4">
+            <h2 class="footer-heading">Connect</h2>
+            <p><a href="mailto:paolaleyva.slc@gmail.com">paolaleyva.slc@gmail.com</a></p>
+            <ul class="social-list">
+              <li>
+                <a class="social-link" href="https://github.com/paolaleyva" aria-label="GitHub"
+                  ><span class="icon icon-github" aria-hidden="true"></span
+                ></a>
+              </li>
+              <li>
+                <a class="social-link" href="https://www.linkedin.com/in/paolaleyva" aria-label="LinkedIn"
+                  ><span class="icon icon-linkedin" aria-hidden="true"></span
+                ></a>
+              </li>
+              <li>
+                <a class="social-link" href="mailto:paolaleyva.slc@gmail.com" aria-label="Email"
+                  ><span class="icon icon-mail" aria-hidden="true"></span
+                ></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 Paola Leyva — Designed &amp; built by me</p>
+          <p>Utah, USA</p>
         </div>
       </div>
     </footer>

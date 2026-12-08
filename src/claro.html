@@ -8,13 +8,6 @@
       name="description"
       content="Claro case study by Paola Leyva: A calm “brain manager” in vanilla JavaScript that brings tasks, notes, and the week’s Google Calendar events onto one screen."
     />
-    <script>
-      // Apply the saved or system color theme before the page paints (prevents a flash).
-      document.documentElement.setAttribute(
-        "data-bs-theme",
-        localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
-      )
-    </script>
     <link rel="stylesheet" href="./stylesheets/main.scss" />
   </head>
   <body>
@@ -22,11 +15,9 @@
     <header class="site-header">
       <nav class="navbar navbar-expand-lg" aria-label="Main">
         <div class="container">
-          <a class="navbar-brand" href="index.html"
-            ><span class="brand-mark" aria-hidden="true">PL</span> Paola Leyva</a
-          >
+          <a class="logo" href="index.html" aria-label="Paola Leyva, home">pl<span class="logo-dot">.</span></a>
           <button
-            class="navbar-toggler"
+            class="navbar-toggler menu-button"
             type="button"
             data-bs-toggle="collapse"
             data-bs-target="#main-nav"
@@ -34,29 +25,22 @@
             aria-expanded="false"
             aria-label="Menu"
           >
-            <span class="navbar-toggler-icon"></span>
+            <span class="icon icon-menu" aria-hidden="true"></span
+            ><span class="icon icon-close" aria-hidden="true"></span>
           </button>
           <div class="collapse navbar-collapse" id="main-nav">
-            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+            <ul class="navbar-nav ms-auto">
               <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-              <li class="nav-item"><a class="nav-link active" aria-current="page" href="portfolio.html">Work</a></li>
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="portfolio.html">Portfolio</a>
+              </li>
               <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
               <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-              <li class="nav-item">
-                <a class="nav-link" href="/paola-leyva-resume.pdf"
+              <li class="nav-item nav-resume">
+                <a class="btn btn-resume" href="/paola-leyva-resume.pdf"
                   >Résumé <span class="visually-hidden">(PDF)</span
-                  ><i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i
+                  ><span class="icon icon-download" aria-hidden="true"></span
                 ></a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="https://github.com/paolaleyva" aria-label="GitHub"
-                  ><i class="bi bi-github" aria-hidden="true"></i><span class="d-lg-none"> GitHub</span></a
-                >
-              </li>
-              <li class="nav-item">
-                <button class="theme-toggle btn btn-sm" type="button" aria-pressed="false">
-                  <i class="bi bi-moon-stars" aria-hidden="true"></i> <span class="theme-toggle-label">Dark mode</span>
-                </button>
               </li>
             </ul>
           </div>
@@ -65,85 +49,100 @@
     </header>
 
     <main id="main">
-      <article class="case-study">
+      <article>
         <header class="case-hero">
           <div class="container">
             <nav aria-label="Breadcrumb">
               <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="portfolio.html">Work</a></li>
+                <li class="breadcrumb-item"><a href="portfolio.html">Portfolio</a></li>
                 <li class="breadcrumb-item active" aria-current="page">Claro</li>
               </ol>
             </nav>
-            <p class="eyebrow">WEB 1430 · Spring 2026</p>
+            <p class="eyebrow">04 — Productivity web app</p>
             <h1>Claro</h1>
             <p class="lead">
               A calm “brain manager” in vanilla JavaScript that brings tasks, notes, and the week’s Google Calendar
               events onto one screen.
             </p>
-            <ul class="tag-list" aria-label="Skills">
-              <li>JavaScript</li>
-              <li>OOP</li>
-              <li>Google Calendar API</li>
-              <li>OAuth 2.0</li>
-              <li>WCAG 2.2 AA</li>
-            </ul>
-            <div class="case-links">
-              <a class="btn btn-outline-primary" href="https://github.com/paolaleyva/claro-app"
-                ><i class="bi bi-github" aria-hidden="true"></i> Code on GitHub</a
-              >
+            <div class="btn-row">
+              <a class="btn btn-outline-dark" href="https://github.com/paolaleyva/claro-app"
+                >View code on GitHub <span class="icon icon-arrow-right" aria-hidden="true"></span
+              ></a>
             </div>
-          </div>
-        </header>
-
-        <div class="container">
-          <!-- TODO: I need to swap this placeholder for the real image (with width, height, and alt text). -->
-          <figure class="todo-figure">
-            <p><i class="bi bi-image" aria-hidden="true"></i> To add: Claro’s three-panel dashboard on a laptop</p>
-          </figure>
-
-          <section class="glance" aria-labelledby="glance-heading">
-            <h2 id="glance-heading" class="visually-hidden">Project at a glance</h2>
-            <dl class="glance-grid">
-              <div class="glance-item">
+            <dl class="case-meta">
+              <div>
                 <dt>Role</dt>
                 <dd>Solo designer and developer</dd>
               </div>
-              <div class="glance-item">
+              <div>
                 <dt>Timeline</dt>
                 <dd>Spring 2026; planned over 5 days, built in about one</dd>
               </div>
-              <div class="glance-item">
+              <div>
                 <dt>Tools</dt>
                 <dd>
                   HTML, CSS, JavaScript (ES6 classes), Google Identity Services (OAuth 2.0), Google Calendar API, Fetch
                   API, localStorage, Netlify
                 </dd>
               </div>
-              <div class="glance-item">
+              <div>
                 <dt>Team</dt>
                 <dd>Solo</dd>
               </div>
-              <div class="glance-item">
+              <div>
                 <dt>Result</dt>
                 <dd>From 5 axe violations to 0 (WCAG 2.2 AA), plus an XSS fix</dd>
               </div>
             </dl>
-          </section>
+          </div>
+        </header>
 
-          <div class="row justify-content-center">
-            <div class="col-lg-9 col-xl-8 case-body">
-              <section class="case-section" aria-labelledby="overview">
+        <div class="container">
+          <div class="case-shot">
+            <div class="browser-frame">
+              <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="browser-screen">
+                <img
+                  src="images/claro-thumb.jpg"
+                  alt="Claro’s sign-in screen: a small card that says “Claro, your gentle brain manager” with a Continue with Google button."
+                  width="1200"
+                  height="750"
+                />
+              </div>
+            </div>
+          </div>
+          <ul class="tag-list" aria-label="Skills">
+            <li>JavaScript</li>
+            <li>OOP</li>
+            <li>Google Calendar API</li>
+            <li>OAuth 2.0</li>
+            <li>WCAG 2.2 AA</li>
+          </ul>
+
+          <section class="case-section" aria-labelledby="overview">
+            <div class="row gy-3">
+              <div class="col-lg-4">
+                <p class="case-num">01</p>
                 <h2 id="overview">Overview &amp; Context</h2>
+              </div>
+              <div class="col-lg-8 case-body">
                 <p>
                   Claro is a personal productivity web app that combines a to-do list, a quick-notes panel, and the next
                   seven days from your Google Calendar. I built it as my WEB 1430 Client Side Programming final project.
                   I wanted one quiet place to see what I need to do, jot down ideas, and check what’s coming up, without
                   opening three different apps.
                 </p>
-              </section>
+              </div>
+            </div>
+          </section>
 
-              <section class="case-section" aria-labelledby="problem">
+          <section class="case-section" aria-labelledby="problem">
+            <div class="row gy-3">
+              <div class="col-lg-4">
+                <p class="case-num">02</p>
                 <h2 id="problem">The Problem</h2>
+              </div>
+              <div class="col-lg-8 case-body">
                 <p>
                   Most productivity tools are either too simple (a list with no context) or too heavy (dashboards that
                   need setup). I wanted something in between.
@@ -152,10 +151,17 @@
                   It had to save tasks and notes instantly with no account of its own, show my real calendar, and only
                   ever read that calendar, never change it.
                 </p>
-              </section>
+              </div>
+            </div>
+          </section>
 
-              <section class="case-section" aria-labelledby="process">
+          <section class="case-section" aria-labelledby="process">
+            <div class="row gy-3">
+              <div class="col-lg-4">
+                <p class="case-num">03</p>
                 <h2 id="process">Process &amp; Research</h2>
+              </div>
+              <div class="col-lg-8 case-body">
                 <h3>Proposal and scope</h3>
                 <p>
                   I wrote a proposal listing the core features (tasks, notes, calendar), the technologies, and a
@@ -199,10 +205,17 @@
                     widths
                   </p>
                 </figure>
-              </section>
+              </div>
+            </div>
+          </section>
 
-              <section class="case-section" aria-labelledby="challenges">
+          <section class="case-section" aria-labelledby="challenges">
+            <div class="row gy-3">
+              <div class="col-lg-4">
+                <p class="case-num">04</p>
                 <h2 id="challenges">Challenges &amp; Iteration</h2>
+              </div>
+              <div class="col-lg-8 case-body">
                 <h3>OAuth after deployment</h3>
                 <p>
                   The hardest part was getting OAuth working once deployed: the sign-in flow, the access token, and the
@@ -289,19 +302,33 @@ del.setAttribute('aria-label', `Delete: ${task.text}`);</code></pre>
                   <code>h1</code>, and loaded the DM Mono font the CSS had always asked for. The app went from 5 axe
                   violations to 0.
                 </p>
-              </section>
+              </div>
+            </div>
+          </section>
 
-              <section class="case-section" aria-labelledby="solution">
+          <section class="case-section" aria-labelledby="solution">
+            <div class="row gy-3">
+              <div class="col-lg-4">
+                <p class="case-num">05</p>
                 <h2 id="solution">The Solution</h2>
+              </div>
+              <div class="col-lg-8 case-body">
                 <p>
                   Claro signs in with Google, then shows tasks, notes, and the next seven days of events on one screen.
                   It reads the calendar without changing it, saves everything instantly, works from phone to desktop,
                   and now meets WCAG 2.2 AA in automated testing.
                 </p>
-              </section>
+              </div>
+            </div>
+          </section>
 
-              <section class="case-section" aria-labelledby="lessons">
+          <section class="case-section" aria-labelledby="lessons">
+            <div class="row gy-3">
+              <div class="col-lg-4">
+                <p class="case-num">06</p>
                 <h2 id="lessons">Lessons Learned</h2>
+              </div>
+              <div class="col-lg-8 case-body">
                 <p>
                   Building without a framework taught me what React later did for me: state, rendering, and events. It
                   also made me treat any data from an API as untrusted, because the security bug came from a convenient
@@ -311,10 +338,17 @@ del.setAttribute('aria-label', `Delete: ${task.text}`);</code></pre>
                   With more time, I would sync tasks across devices instead of keeping them in one browser, handle
                   expired tokens without a fresh sign-in, and let users add events to their calendar.
                 </p>
-              </section>
+              </div>
+            </div>
+          </section>
 
-              <section class="case-section" aria-labelledby="credits">
+          <section class="case-section" aria-labelledby="credits">
+            <div class="row gy-3">
+              <div class="col-lg-4">
+                <p class="case-num">07</p>
                 <h2 id="credits">Credits &amp; Resources</h2>
+              </div>
+              <div class="col-lg-8 case-body">
                 <ul class="credits">
                   <li>
                     <a href="https://developers.google.com/calendar">Google Calendar API</a> and
@@ -323,38 +357,86 @@ del.setAttribute('aria-label', `Delete: ${task.text}`);</code></pre>
                   <li>Fonts: Fraunces and DM Mono (Google Fonts).</li>
                   <li>Accessibility testing with <a href="https://github.com/dequelabs/axe-core">axe-core</a>.</li>
                 </ul>
-              </section>
+              </div>
             </div>
-          </div>
-
-          <nav class="case-pager" aria-label="More projects">
-            <a class="pager-link" href="wildcat-study-nooks.html"
-              ><span class="pager-label"><i class="bi bi-arrow-left" aria-hidden="true"></i> Previous project</span
-              ><span class="pager-title">Wildcat Study Nooks</span></a
-            >
-            <a class="pager-link pager-next" href="the-lorem-ipsum.html"
-              ><span class="pager-label">Next project <i class="bi bi-arrow-right" aria-hidden="true"></i></span
-              ><span class="pager-title">The Lorem Ipsum</span></a
-            >
-          </nav>
+          </section>
         </div>
       </article>
+
+      <section class="section section-white next-project" aria-labelledby="next-heading">
+        <div class="container">
+          <div class="row align-items-center gy-5">
+            <div class="col-lg-6">
+              <p class="eyebrow">Next project</p>
+              <h2 id="next-heading">The Lorem <em class="accent">Ipsum</em></h2>
+              <p class="next-text">
+                A satirical magazine about UX dark patterns, built with modern CSS that works left-to-right and
+                right-to-left.
+              </p>
+              <a class="text-link" href="the-lorem-ipsum.html"
+                >View project<span class="visually-hidden"> : The Lorem Ipsum</span>
+                <span class="icon icon-arrow-right" aria-hidden="true"></span
+              ></a>
+            </div>
+            <div class="col-lg-6">
+              <div class="browser-frame">
+                <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="browser-screen">
+                  <!-- TODO: I need to swap this placeholder for a screenshot: <img src="images/the-lorem-ipsum-thumb.jpg" alt="..." width="1200" height="750"> -->
+                  <div class="browser-placeholder thumb-the-lorem-ipsum">
+                    <i class="bi bi-newspaper" aria-hidden="true"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
       <div class="container">
-        <div class="row gy-3 align-items-center">
-          <div class="col-md-6">
-            <p class="mb-0">&copy; 2026 Paola Leyva. Designed and coded by me with Bootstrap 5 and Sass.</p>
+        <div class="row gy-5">
+          <div class="col-lg-4">
+            <p class="logo logo-light mb-3">pl<span class="logo-dot">.</span></p>
+            <p class="footer-tagline">
+              Web developer &amp; UX designer building accessible, human-centered experiences.
+            </p>
           </div>
-          <div class="col-md-6">
-            <ul class="footer-links list-unstyled mb-0">
+          <div class="col-sm-6 col-lg-4">
+            <h2 class="footer-heading">Explore</h2>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="portfolio.html">Portfolio</a></li>
+              <li><a href="about.html">About</a></li>
               <li><a href="contact.html">Contact</a></li>
-              <li><a href="/paola-leyva-resume.pdf">Résumé (PDF)</a></li>
-              <li><a href="https://github.com/paolaleyva">GitHub</a></li>
-              <!-- TODO: I need to add my LinkedIn URL. -->
             </ul>
           </div>
+          <div class="col-sm-6 col-lg-4">
+            <h2 class="footer-heading">Connect</h2>
+            <p><a href="mailto:paolaleyva.slc@gmail.com">paolaleyva.slc@gmail.com</a></p>
+            <ul class="social-list">
+              <li>
+                <a class="social-link" href="https://github.com/paolaleyva" aria-label="GitHub"
+                  ><span class="icon icon-github" aria-hidden="true"></span
+                ></a>
+              </li>
+              <li>
+                <a class="social-link" href="https://www.linkedin.com/in/paolaleyva" aria-label="LinkedIn"
+                  ><span class="icon icon-linkedin" aria-hidden="true"></span
+                ></a>
+              </li>
+              <li>
+                <a class="social-link" href="mailto:paolaleyva.slc@gmail.com" aria-label="Email"
+                  ><span class="icon icon-mail" aria-hidden="true"></span
+                ></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 Paola Leyva — Designed &amp; built by me</p>
+          <p>Utah, USA</p>
         </div>
       </div>
     </footer>

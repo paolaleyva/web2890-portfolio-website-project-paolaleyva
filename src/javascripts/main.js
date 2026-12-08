@@ -1,28 +1,6 @@
 // Only the Bootstrap JavaScript this site uses: the collapsing mobile menu
 import "bootstrap/js/dist/collapse"
 
-// ===================== Light / dark theme toggle =====================
-// The saved theme is applied by a small inline script in each page's <head>,
-// so the page never flashes the wrong theme. This wires up the button.
-const root = document.documentElement
-const themeToggle = document.querySelector(".theme-toggle")
-
-function showTheme(theme) {
-  const isDark = theme === "dark"
-  themeToggle.setAttribute("aria-pressed", String(isDark))
-  themeToggle.querySelector(".bi").className = isDark ? "bi bi-sun" : "bi bi-moon-stars"
-}
-
-if (themeToggle) {
-  showTheme(root.getAttribute("data-bs-theme"))
-  themeToggle.addEventListener("click", () => {
-    const theme = root.getAttribute("data-bs-theme") === "dark" ? "light" : "dark"
-    root.setAttribute("data-bs-theme", theme)
-    localStorage.setItem("theme", theme)
-    showTheme(theme)
-  })
-}
-
 // ===================== Portfolio filter =====================
 const filterButtons = document.querySelectorAll("[data-filter]")
 const projectCols = document.querySelectorAll(".project-col")
@@ -46,21 +24,45 @@ filterButtons.forEach((button) => {
   })
 })
 
-// ===================== Accessible form validation =====================
+// ===================== Contact form =====================
 // Invalid forms show inline errors and move focus to the first problem.
-// Valid forms submit normally so Netlify Forms can receive them.
+// Valid forms are sent to Netlify Forms in the background, then show a success message.
+// Without JavaScript, the form still posts normally and lands on thanks.html.
 document.querySelectorAll(".needs-validation").forEach((form) => {
   const status = form.querySelector(".form-status")
-  const fields = form.querySelectorAll(".form-control, .form-select")
+  const fields = form.querySelectorAll(".form-control")
 
-  form.addEventListener("submit", (event) => {
+  const showStatus = (message, type) => {
+    status.textContent = message
+    status.classList.toggle("is-success", type === "success")
+    status.classList.toggle("is-error", type === "error")
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault()
     fields.forEach((field) => field.setAttribute("aria-invalid", String(!field.checkValidity())))
 
     if (!form.checkValidity()) {
-      event.preventDefault()
       form.classList.add("was-validated")
       form.querySelector(":invalid").focus()
-      if (status) status.textContent = "Please fix the highlighted fields."
+      showStatus("Please fix the highlighted fields.", "error")
+      return
+    }
+
+    try {
+      const response = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(new FormData(form)).toString(),
+      })
+      if (!response.ok) throw new Error(response.statusText)
+
+      form.reset()
+      form.classList.remove("was-validated")
+      fields.forEach((field) => field.removeAttribute("aria-invalid"))
+      showStatus("✓ Thanks for reaching out! I’ll get back to you soon.", "success")
+    } catch {
+      showStatus(`Sorry, your message didn’t send. Please try again or email me at paolaleyva.slc@gmail.com.`, "error")
     }
   })
 

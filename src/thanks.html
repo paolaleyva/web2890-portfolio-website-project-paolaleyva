@@ -5,13 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Message sent | Paola Leyva</title>
     <meta name="description" content="Thank you for contacting Paola Leyva." />
-    <script>
-      // Apply the saved or system color theme before the page paints (prevents a flash).
-      document.documentElement.setAttribute(
-        "data-bs-theme",
-        localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
-      )
-    </script>
     <link rel="stylesheet" href="./stylesheets/main.scss" />
   </head>
   <body>
@@ -19,11 +12,9 @@
     <header class="site-header">
       <nav class="navbar navbar-expand-lg" aria-label="Main">
         <div class="container">
-          <a class="navbar-brand" href="index.html"
-            ><span class="brand-mark" aria-hidden="true">PL</span> Paola Leyva</a
-          >
+          <a class="logo" href="index.html" aria-label="Paola Leyva, home">pl<span class="logo-dot">.</span></a>
           <button
-            class="navbar-toggler"
+            class="navbar-toggler menu-button"
             type="button"
             data-bs-toggle="collapse"
             data-bs-target="#main-nav"
@@ -31,29 +22,20 @@
             aria-expanded="false"
             aria-label="Menu"
           >
-            <span class="navbar-toggler-icon"></span>
+            <span class="icon icon-menu" aria-hidden="true"></span
+            ><span class="icon icon-close" aria-hidden="true"></span>
           </button>
           <div class="collapse navbar-collapse" id="main-nav">
-            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+            <ul class="navbar-nav ms-auto">
               <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-              <li class="nav-item"><a class="nav-link" href="portfolio.html">Work</a></li>
+              <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
               <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
               <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-              <li class="nav-item">
-                <a class="nav-link" href="/paola-leyva-resume.pdf"
+              <li class="nav-item nav-resume">
+                <a class="btn btn-resume" href="/paola-leyva-resume.pdf"
                   >Résumé <span class="visually-hidden">(PDF)</span
-                  ><i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i
+                  ><span class="icon icon-download" aria-hidden="true"></span
                 ></a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="https://github.com/paolaleyva" aria-label="GitHub"
-                  ><i class="bi bi-github" aria-hidden="true"></i><span class="d-lg-none"> GitHub</span></a
-                >
-              </li>
-              <li class="nav-item">
-                <button class="theme-toggle btn btn-sm" type="button" aria-pressed="false">
-                  <i class="bi bi-moon-stars" aria-hidden="true"></i> <span class="theme-toggle-label">Dark mode</span>
-                </button>
               </li>
             </ul>
           </div>
@@ -64,28 +46,61 @@
     <main id="main">
       <section class="page-hero">
         <div class="container">
-          <p class="eyebrow">Message sent</p>
-          <h1>Thank you!</h1>
-          <p class="lead">Your message is on its way. I’ll reply as soon as I can.</p>
-          <a class="btn btn-primary btn-lg" href="portfolio.html">Back to my work</a>
+          <div class="page-hero-text">
+            <p class="eyebrow">Message sent</p>
+            <h1>Thank <em class="accent">you!</em></h1>
+            <p class="lead">Thanks for reaching out! I’ll get back to you soon.</p>
+            <a class="btn btn-primary" href="portfolio.html"
+              >Back to my work <span class="icon icon-arrow-right" aria-hidden="true"></span
+            ></a>
+          </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="container">
-        <div class="row gy-3 align-items-center">
-          <div class="col-md-6">
-            <p class="mb-0">&copy; 2026 Paola Leyva. Designed and coded by me with Bootstrap 5 and Sass.</p>
+        <div class="row gy-5">
+          <div class="col-lg-4">
+            <p class="logo logo-light mb-3">pl<span class="logo-dot">.</span></p>
+            <p class="footer-tagline">
+              Web developer &amp; UX designer building accessible, human-centered experiences.
+            </p>
           </div>
-          <div class="col-md-6">
-            <ul class="footer-links list-unstyled mb-0">
+          <div class="col-sm-6 col-lg-4">
+            <h2 class="footer-heading">Explore</h2>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="portfolio.html">Portfolio</a></li>
+              <li><a href="about.html">About</a></li>
               <li><a href="contact.html">Contact</a></li>
-              <li><a href="/paola-leyva-resume.pdf">Résumé (PDF)</a></li>
-              <li><a href="https://github.com/paolaleyva">GitHub</a></li>
-              <!-- TODO: I need to add my LinkedIn URL. -->
             </ul>
           </div>
+          <div class="col-sm-6 col-lg-4">
+            <h2 class="footer-heading">Connect</h2>
+            <p><a href="mailto:paolaleyva.slc@gmail.com">paolaleyva.slc@gmail.com</a></p>
+            <ul class="social-list">
+              <li>
+                <a class="social-link" href="https://github.com/paolaleyva" aria-label="GitHub"
+                  ><span class="icon icon-github" aria-hidden="true"></span
+                ></a>
+              </li>
+              <li>
+                <a class="social-link" href="https://www.linkedin.com/in/paolaleyva" aria-label="LinkedIn"
+                  ><span class="icon icon-linkedin" aria-hidden="true"></span
+                ></a>
+              </li>
+              <li>
+                <a class="social-link" href="mailto:paolaleyva.slc@gmail.com" aria-label="Email"
+                  ><span class="icon icon-mail" aria-hidden="true"></span
+                ></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 Paola Leyva — Designed &amp; built by me</p>
+          <p>Utah, USA</p>
         </div>
       </div>
     </footer>

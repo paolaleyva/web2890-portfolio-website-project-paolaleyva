@@ -8,13 +8,6 @@
       name="description"
       content="Wildcat Study Nooks case study by Paola Leyva: A mobile-first web app concept that helps Weber State commuters find a study spot that fits their schedule, from user interviews to a tested prototype."
     />
-    <script>
-      // Apply the saved or system color theme before the page paints (prevents a flash).
-      document.documentElement.setAttribute(
-        "data-bs-theme",
-        localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
-      )
-    </script>
     <link rel="stylesheet" href="./stylesheets/main.scss" />
   </head>
   <body>
@@ -22,11 +15,9 @@
     <header class="site-header">
       <nav class="navbar navbar-expand-lg" aria-label="Main">
         <div class="container">
-          <a class="navbar-brand" href="index.html"
-            ><span class="brand-mark" aria-hidden="true">PL</span> Paola Leyva</a
-          >
+          <a class="logo" href="index.html" aria-label="Paola Leyva, home">pl<span class="logo-dot">.</span></a>
           <button
-            class="navbar-toggler"
+            class="navbar-toggler menu-button"
             type="button"
             data-bs-toggle="collapse"
             data-bs-target="#main-nav"
@@ -34,29 +25,22 @@
             aria-expanded="false"
             aria-label="Menu"
           >
-            <span class="navbar-toggler-icon"></span>
+            <span class="icon icon-menu" aria-hidden="true"></span
+            ><span class="icon icon-close" aria-hidden="true"></span>
           </button>
           <div class="collapse navbar-collapse" id="main-nav">
-            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+            <ul class="navbar-nav ms-auto">
               <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-              <li class="nav-item"><a class="nav-link active" aria-current="page" href="portfolio.html">Work</a></li>
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="portfolio.html">Portfolio</a>
+              </li>
               <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
               <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-              <li class="nav-item">
-                <a class="nav-link" href="/paola-leyva-resume.pdf"
+              <li class="nav-item nav-resume">
+                <a class="btn btn-resume" href="/paola-leyva-resume.pdf"
                   >Résumé <span class="visually-hidden">(PDF)</span
-                  ><i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i
+                  ><span class="icon icon-download" aria-hidden="true"></span
                 ></a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="https://github.com/paolaleyva" aria-label="GitHub"
-                  ><i class="bi bi-github" aria-hidden="true"></i><span class="d-lg-none"> GitHub</span></a
-                >
-              </li>
-              <li class="nav-item">
-                <button class="theme-toggle btn btn-sm" type="button" aria-pressed="false">
-                  <i class="bi bi-moon-stars" aria-hidden="true"></i> <span class="theme-toggle-label">Dark mode</span>
-                </button>
               </li>
             </ul>
           </div>
@@ -65,69 +49,72 @@
     </header>
 
     <main id="main">
-      <article class="case-study">
+      <article>
         <header class="case-hero">
           <div class="container">
             <nav aria-label="Breadcrumb">
               <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="portfolio.html">Work</a></li>
+                <li class="breadcrumb-item"><a href="portfolio.html">Portfolio</a></li>
                 <li class="breadcrumb-item active" aria-current="page">Wildcat Study Nooks</li>
               </ol>
             </nav>
-            <p class="eyebrow">WEB 2500 · Fall 2026</p>
+            <p class="eyebrow">03 — UX research & prototype</p>
             <h1>Wildcat Study Nooks</h1>
             <p class="lead">
               A mobile-first web app concept that helps Weber State commuters find a study spot that fits their
               schedule, from user interviews to a tested prototype.
             </p>
-            <ul class="tag-list" aria-label="Skills">
-              <li>UX Research</li>
-              <li>Personas</li>
-              <li>Information Architecture</li>
-              <li>Figma</li>
-              <li>Usability Testing</li>
-            </ul>
-          </div>
-        </header>
 
-        <div class="container">
-          <!-- TODO: I need to swap this placeholder for the real image (with width, height, and alt text). -->
-          <figure class="todo-figure">
-            <p>
-              <i class="bi bi-image" aria-hidden="true"></i> To add: three high-fidelity mobile screens in phone frames
-            </p>
-          </figure>
-
-          <section class="glance" aria-labelledby="glance-heading">
-            <h2 id="glance-heading" class="visually-hidden">Project at a glance</h2>
-            <dl class="glance-grid">
-              <div class="glance-item">
+            <dl class="case-meta">
+              <div>
                 <dt>Role</dt>
                 <dd>UX researcher and designer</dd>
               </div>
-              <div class="glance-item">
+              <div>
                 <dt>Timeline</dt>
                 <dd>Fall 2026, one semester</dd>
               </div>
-              <div class="glance-item">
+              <div>
                 <dt>Tools</dt>
                 <dd>Figma, FigJam</dd>
               </div>
-              <div class="glance-item">
+              <div>
                 <dt>Team</dt>
                 <dd>Group 4, WEB 2500</dd>
               </div>
-              <div class="glance-item">
+              <div>
                 <dt>Result</dt>
                 <dd>A tested prototype, refined after 4 users and 3 scenarios</dd>
               </div>
             </dl>
-          </section>
+          </div>
+        </header>
 
-          <div class="row justify-content-center">
-            <div class="col-lg-9 col-xl-8 case-body">
-              <section class="case-section" aria-labelledby="overview">
+        <div class="container">
+          <div class="case-shot">
+            <!-- TODO: I need to swap this placeholder for the real image (with width, height, and alt text). -->
+            <figure class="todo-figure">
+              <p>
+                <i class="bi bi-image" aria-hidden="true"></i> To add: three high-fidelity mobile screens in phone
+                frames
+              </p>
+            </figure>
+          </div>
+          <ul class="tag-list" aria-label="Skills">
+            <li>UX Research</li>
+            <li>Personas</li>
+            <li>Information Architecture</li>
+            <li>Figma</li>
+            <li>Usability Testing</li>
+          </ul>
+
+          <section class="case-section" aria-labelledby="overview">
+            <div class="row gy-3">
+              <div class="col-lg-4">
+                <p class="case-num">01</p>
                 <h2 id="overview">Overview &amp; Context</h2>
+              </div>
+              <div class="col-lg-8 case-body">
                 <p>
                   Wildcat Study Nooks is a community-driven web app concept for finding study spots on Weber State’s
                   Ogden campus. Students can filter by what matters to them: outlets, noise level, restroom access, and
@@ -140,10 +127,17 @@
                   the persona, and wrote the How Might We statements. I also built the content inventory and sitemap.
                 </p>
                 <!-- TODO: I need to confirm and add my part in the wireframes, prototype, and usability testing, and what each teammate owned. -->
-              </section>
+              </div>
+            </div>
+          </section>
 
-              <section class="case-section" aria-labelledby="problem">
+          <section class="case-section" aria-labelledby="problem">
+            <div class="row gy-3">
+              <div class="col-lg-4">
+                <p class="case-num">02</p>
                 <h2 id="problem">The Problem</h2>
+              </div>
+              <div class="col-lg-8 case-body">
                 <p>
                   Study spaces are spread across many buildings, and there is no central way to know in advance what
                   each one offers. Students walk from building to building looking for an open table with an outlet.
@@ -153,10 +147,17 @@
                 <p class="callout">
                   <strong>Goal:</strong> help a student find a spot that matches their needs in under three minutes.
                 </p>
-              </section>
+              </div>
+            </div>
+          </section>
 
-              <section class="case-section" aria-labelledby="process">
+          <section class="case-section" aria-labelledby="process">
+            <div class="row gy-3">
+              <div class="col-lg-4">
+                <p class="case-num">03</p>
                 <h2 id="process">Process &amp; Research</h2>
+              </div>
+              <div class="col-lg-8 case-body">
                 <h3>Framing the problem (5W1H)</h3>
                 <p>
                   We defined who the users are (Ogden-campus commuters, especially transit riders), what they need, and
@@ -222,10 +223,17 @@
                 <figure class="todo-figure">
                   <p><i class="bi bi-image" aria-hidden="true"></i> To add: usability test findings summary</p>
                 </figure>
-              </section>
+              </div>
+            </div>
+          </section>
 
-              <section class="case-section" aria-labelledby="challenges">
+          <section class="case-section" aria-labelledby="challenges">
+            <div class="row gy-3">
+              <div class="col-lg-4">
+                <p class="case-num">04</p>
                 <h2 id="challenges">Challenges &amp; Iteration</h2>
+              </div>
+              <div class="col-lg-8 case-body">
                 <p>
                   Our first instinct was to treat “distance to transit” as one filter among many, tucked inside search.
                   The research pushed back. In the affinity diagram, transit timing kept showing up as the thing that
@@ -244,10 +252,17 @@
                     sitemap
                   </p>
                 </figure>
-              </section>
+              </div>
+            </div>
+          </section>
 
-              <section class="case-section" aria-labelledby="solution">
+          <section class="case-section" aria-labelledby="solution">
+            <div class="row gy-3">
+              <div class="col-lg-4">
+                <p class="case-num">05</p>
                 <h2 id="solution">The Solution</h2>
+              </div>
+              <div class="col-lg-8 case-body">
                 <p>
                   The final prototype lets a student open the app, choose “Near My Stop” or filter by outlets, noise,
                   and restrooms, and see matching spots with walking times. Students can also share quick updates on how
@@ -257,10 +272,17 @@
                 <figure class="todo-figure">
                   <p><i class="bi bi-image" aria-hidden="true"></i> To add: high-fidelity mockups in device frames</p>
                 </figure>
-              </section>
+              </div>
+            </div>
+          </section>
 
-              <section class="case-section" aria-labelledby="lessons">
+          <section class="case-section" aria-labelledby="lessons">
+            <div class="row gy-3">
+              <div class="col-lg-4">
+                <p class="case-num">06</p>
                 <h2 id="lessons">Lessons Learned</h2>
+              </div>
+              <div class="col-lg-8 case-body">
                 <p>
                   The most valuable thing I learned was to let research overrule my assumptions. The “Near My Stop”
                   decision only came from listening to how people described their days. I also learned that labels are
@@ -270,10 +292,17 @@
                   With more time, I would test the live crowd updates with real students over several weeks and add
                   accessibility details to each spot, such as step-free routes and adjustable seating.
                 </p>
-              </section>
+              </div>
+            </div>
+          </section>
 
-              <section class="case-section" aria-labelledby="credits">
+          <section class="case-section" aria-labelledby="credits">
+            <div class="row gy-3">
+              <div class="col-lg-4">
+                <p class="case-num">07</p>
                 <h2 id="credits">Credits &amp; Resources</h2>
+              </div>
+              <div class="col-lg-8 case-body">
                 <ul class="credits">
                   <li>
                     Team project by WEB 2500 Group 4.
@@ -286,38 +315,88 @@
                   <li>Fonts in the prototype: Poppins and Inter (Google Fonts).</li>
                   <li>Thank you to the students who took part in our interviews and usability tests.</li>
                 </ul>
-              </section>
+              </div>
             </div>
-          </div>
-
-          <nav class="case-pager" aria-label="More projects">
-            <a class="pager-link" href="makeup-by-diana.html"
-              ><span class="pager-label"><i class="bi bi-arrow-left" aria-hidden="true"></i> Previous project</span
-              ><span class="pager-title">Makeup by Diana Leyva</span></a
-            >
-            <a class="pager-link pager-next" href="claro.html"
-              ><span class="pager-label">Next project <i class="bi bi-arrow-right" aria-hidden="true"></i></span
-              ><span class="pager-title">Claro</span></a
-            >
-          </nav>
+          </section>
         </div>
       </article>
+
+      <section class="section section-white next-project" aria-labelledby="next-heading">
+        <div class="container">
+          <div class="row align-items-center gy-5">
+            <div class="col-lg-6">
+              <p class="eyebrow">Next project</p>
+              <h2 id="next-heading"><em class="accent">Claro</em></h2>
+              <p class="next-text">
+                A calm “brain manager” in vanilla JavaScript: tasks, notes, and your Google Calendar on one screen.
+              </p>
+              <a class="text-link" href="claro.html"
+                >View project<span class="visually-hidden"> : Claro</span>
+                <span class="icon icon-arrow-right" aria-hidden="true"></span
+              ></a>
+            </div>
+            <div class="col-lg-6">
+              <div class="browser-frame">
+                <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="browser-screen">
+                  <img
+                    src="images/claro-thumb.jpg"
+                    alt="Claro’s sign-in screen: a small card that says “Claro, your gentle brain manager” with a Continue with Google button."
+                    width="1200"
+                    height="750"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
       <div class="container">
-        <div class="row gy-3 align-items-center">
-          <div class="col-md-6">
-            <p class="mb-0">&copy; 2026 Paola Leyva. Designed and coded by me with Bootstrap 5 and Sass.</p>
+        <div class="row gy-5">
+          <div class="col-lg-4">
+            <p class="logo logo-light mb-3">pl<span class="logo-dot">.</span></p>
+            <p class="footer-tagline">
+              Web developer &amp; UX designer building accessible, human-centered experiences.
+            </p>
           </div>
-          <div class="col-md-6">
-            <ul class="footer-links list-unstyled mb-0">
+          <div class="col-sm-6 col-lg-4">
+            <h2 class="footer-heading">Explore</h2>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="portfolio.html">Portfolio</a></li>
+              <li><a href="about.html">About</a></li>
               <li><a href="contact.html">Contact</a></li>
-              <li><a href="/paola-leyva-resume.pdf">Résumé (PDF)</a></li>
-              <li><a href="https://github.com/paolaleyva">GitHub</a></li>
-              <!-- TODO: I need to add my LinkedIn URL. -->
             </ul>
           </div>
+          <div class="col-sm-6 col-lg-4">
+            <h2 class="footer-heading">Connect</h2>
+            <p><a href="mailto:paolaleyva.slc@gmail.com">paolaleyva.slc@gmail.com</a></p>
+            <ul class="social-list">
+              <li>
+                <a class="social-link" href="https://github.com/paolaleyva" aria-label="GitHub"
+                  ><span class="icon icon-github" aria-hidden="true"></span
+                ></a>
+              </li>
+              <li>
+                <a class="social-link" href="https://www.linkedin.com/in/paolaleyva" aria-label="LinkedIn"
+                  ><span class="icon icon-linkedin" aria-hidden="true"></span
+                ></a>
+              </li>
+              <li>
+                <a class="social-link" href="mailto:paolaleyva.slc@gmail.com" aria-label="Email"
+                  ><span class="icon icon-mail" aria-hidden="true"></span
+                ></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 Paola Leyva — Designed &amp; built by me</p>
+          <p>Utah, USA</p>
         </div>
       </div>
     </footer>
